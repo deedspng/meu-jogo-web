@@ -1,16 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
-/* inventário maior no modo horizontal (PC) */
-#app.land .sheet-card{width:min(1040px,96%)}
-#app.land .inv-wrap{grid-template-columns:1fr 1.5fr}
-#app.land .bag-grid{grid-template-columns:repeat(auto-fill,minmax(66px,1fr));gap:8px}
-#app.land .bag-grid .slot{height:auto;min-height:66px;aspect-ratio:1/1}
-#app.land .bag-grid .slot svg{width:36px;height:36px}
-#app.land .inv-equip .slot svg{width:34px;height:34px}
 </style>
 <style>
 .ic-img{display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
-#app.land .bag-grid .slot .ic-img{width:54px;height:54px}
-#app.land .inv-equip .slot .ic-img{width:50px;height:50px}
 .tip-h .ico .ic-img{width:34px;height:34px}
 .row.fg .ico .ic-img{width:36px;height:36px}
 </style>
@@ -654,6 +645,49 @@ body{display:flex;align-items:center;justify-content:center}
 .set-r.on{color:var(--ink)}.set-r.on span:first-child{color:var(--sc);font-weight:700}
 .setsum{display:flex;flex-wrap:wrap;gap:6px}
 .setsum .chip{border-color:var(--sc);color:var(--sc)}
+</style>
+<style>
+/* ===== Inventário no modo horizontal (PC): 2 colunas, cartão largo ===== */
+.inv-col{display:flex;flex-direction:column;gap:10px;min-width:0}
+#app.land .sheet-card.wide{--invL:300px;--invGap:16px;--eqs:54px;--cell:60px;width:min(1260px,97%)}
+@media (min-width:1100px){#app.land .sheet-card.wide{--invL:360px;--eqs:64px;--cell:74px}}
+@media (min-width:1100px) and (max-height:820px){#app.land .sheet-card.wide{--eqs:50px;--cell:56px}}
+@media (max-width:1099px) and (max-height:520px){#app.land .sheet-card.wide{--eqs:46px;--cell:54px;--invL:280px}}
+
+#app.land .sheet-card.wide .inv-wrap{display:grid;grid-template-columns:var(--invL) minmax(0,1fr);grid-template-rows:auto;gap:var(--invGap);align-items:start}
+
+/* coluna esquerda: atributos, equipamento, consumíveis */
+#app.land .sheet-card.wide .inv-stats{grid-template-columns:1fr 1fr}
+#app.land .sheet-card.wide .inv-equip{grid-template-columns:var(--eqs) minmax(0,1fr) var(--eqs);grid-template-rows:repeat(4,var(--eqs));gap:8px;padding:8px 6px}
+#app.land .sheet-card.wide .inv-equip .slot{width:var(--eqs);height:var(--eqs);min-height:0;aspect-ratio:1/1}
+#app.land .sheet-card.wide .inv-equip .slot .ic-img{width:78%;height:78%}
+#app.land .sheet-card.wide .inv-equip .slot svg{width:52%;height:52%}
+#app.land .sheet-card.wide .inv-equip .slot .lab{font-size:7.5px;letter-spacing:0}
+#app.land .sheet-card.wide .pouch{height:auto;min-height:40px;font-size:12px}
+#app.land .sheet-card.wide .inv-pots .slot{height:58px;min-height:0;aspect-ratio:auto}
+#app.land .sheet-card.wide .inv-pots .slot svg{width:26px;height:26px}
+
+/* coluna direita: bolsa com casas quadradas que preenchem a largura */
+#app.land .sheet-card.wide .bag-bar{padding:8px 12px}
+#app.land .sheet-card.wide .bag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--cell),1fr));gap:8px;align-content:start}
+#app.land .sheet-card.wide .bag-grid .slot{width:100%;height:auto;min-width:0;min-height:0;aspect-ratio:1/1;border-radius:12px}
+#app.land .sheet-card.wide .bag-grid .slot .ic-img{width:74%;height:74%}
+#app.land .sheet-card.wide .bag-grid .slot svg{width:46%;height:46%}
+
+/* detalhes do item: alinhados com a coluna da bolsa */
+#app.land .sheet-card.wide #sheet-foot{padding-left:calc(var(--gut-l) + var(--invL) + var(--invGap))}
+#app.land .sheet-card.wide .tip-a{justify-content:flex-end}
+#app.land .sheet-card.wide .tip-a .btn{flex:0 1 170px}
+
+#app.land .sheet-card.wide .inv-section.inv-sec-bag{align-self:stretch;justify-content:flex-start;margin-top:0}
+@media (max-height:820px){
+  #app.land .sheet-card.wide .inv-col{gap:8px}
+  #app.land .sheet-card.wide .inv-stats{gap:5px}
+  #app.land .sheet-card.wide .inv-stats .st{padding:5px 9px}
+  #app.land .sheet-card.wide .inv-equip{gap:6px;padding:6px 5px}
+  #app.land .sheet-card.wide .pouch{min-height:32px;padding:2px 8px}
+  #app.land .sheet-card.wide .inv-pots .slot{height:48px}
+}
 </style>
 <div id="sheet" hidden>
     <div class="sheet-card panel">
@@ -3880,7 +3914,7 @@ function heroSnapshot() {
   finally { if (r2) { try { r2.dispose(); r2.forceContextLoss(); } catch (e) {} } }
 }
 function renderSheet() {
-  const k = S.sheet; if (!k) return; $('#sheet-title').textContent = SHEETS[k];
+  const k = S.sheet; if (!k) return; $('#sheet-title').textContent = SHEETS[k]; document.querySelector('.sheet-card').classList.toggle('wide', k === 'bag');
   const c = cfg(), b = bonus(); let h = '', foot = '';
   const msg = `<div class="msg" role="status">${S.sheetMsg || ''}</div>`;
   if (k === 'hero') {
@@ -3952,7 +3986,7 @@ function renderSheet() {
       if (it) return `<button class="slot has ${cls} ${on ? 'sel' : ''}" style="--rc:${RAR[it.rar].c}" data-r="${it.rar}" data-act="selbag" data-eq="${sl}" type="button">${ic3(sic(sl), 26, it)}${sockPips(it)}<span class="lab">${GSLOT[sl]}</span></button>`;
       return `<div class="slot ${cls}"><span style="opacity:.4">${ic2(sic(sl), 24)}</span><span class="lab">${GSLOT[sl]}</span></div>`;
     };
-    h += `<div class="inv-wrap">`;
+    h += `<div class="inv-wrap"><div class="inv-col inv-left">`;
     h += `<div class="inv-stats">
       <div class="st hp"><i>+</i><span>Vida máx.</span><b class="num">${fmt(p.maxHp)}</b></div>
       <div class="st mp"><i>◆</i><span>Mana máx.</span><b class="num">${fmt(p.maxMp)}</b></div>
@@ -3981,6 +4015,7 @@ function renderSheet() {
       <button class="slot pot has" style="--rc:#58f0b4;cursor:pointer;${(p.spdT || 0) > 0 ? 'box-shadow:0 0 12px #58f0b4aa' : ''}" data-act="usepot" data-k="spd" type="button" aria-label="Poção de Velocidade de Movimento">${ic('flask', 26)}<span class="cnt num">${p.spdPot || 0}</span><span class="lab">${(p.spdT || 0) > 0 ? Math.ceil(p.spdT) + 's' : 'Corrida'}</span></button>
       <button class="slot pot has" style="--rc:#ffb347;cursor:pointer;${(p.aspT || 0) > 0 ? 'box-shadow:0 0 12px #ffb347aa' : ''}" data-act="usepot" data-k="asp" type="button" aria-label="Poção de Velocidade de Ataque">${ic('flask', 26)}<span class="cnt num">${p.aspPot || 0}</span><span class="lab">${(p.aspT || 0) > 0 ? Math.ceil(p.aspT) + 's' : 'Ataque'}</span></button>
     </div>`;
+    h += `</div><div class="inv-col inv-right">`;
     h += `<div class="bag-bar"><span class="c" style="color:var(--gold)">${ic('coin', 18)}<span class="num">${fmt(p.zen)}</span></span><span class="c"><span style="color:var(--mute)">Inventário</span> <span class="num">${p.inv.length}/${MAX_INV}</span></span><button class="btn sm" data-act="sortbag" type="button">Ordenar</button></div>`;
     h += `<div class="inv-section inv-sec-bag">Armas e armaduras</div><div class="bag-grid">`;
     for (let i = 0; i < MAX_INV; i++) {
@@ -3989,7 +4024,7 @@ function renderSheet() {
       const eq = p.eq[it.slot], up = !eq || sc(it) > sc(eq), on = sel && sel.i === i;
       h += `<button class="slot has ${on ? 'sel' : ''}" style="--rc:${RAR[it.rar].c}" data-r="${it.rar}" data-act="selbag" data-i="${i}" type="button" aria-label="${it.name}">${ic3(sic(it.slot), 26, it)}${sockPips(it)}<span class="${up ? 'up' : 'dn'}">${up ? '▲' : '▼'}</span></button>`;
     }
-    h += `</div></div>`;
+    h += `</div></div></div>`;
     let tipIt = null, isEq = false;
     if (sel && sel.eq && p.eq[sel.eq]) { tipIt = p.eq[sel.eq]; isEq = true; }
     else if (sel && sel.i != null && p.inv[sel.i]) tipIt = p.inv[sel.i];
