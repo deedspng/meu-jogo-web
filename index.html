@@ -1,4 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+.slot .lk{position:absolute;bottom:1px;right:3px;font-size:10px;line-height:1;pointer-events:none}
+.colg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.colp{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:10px;border:1px solid var(--line2);font-size:10px;opacity:.4;text-align:center}
+.colp.on{opacity:1;border-color:#ff3b2a;color:#ff8a6a;box-shadow:0 0 10px rgba(255,59,42,.25)}
 </style>
 <style>
 .ic-img{display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.55))}
@@ -127,7 +131,7 @@ input{font:inherit}
 .ic{display:block;flex:none}
 #app{position:relative;height:100%;width:100%;margin:0 auto;overflow:hidden;background:#0a0912;box-shadow:0 0 0 1px rgba(255,255,255,.05),0 0 80px rgba(120,90,255,.18)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
-#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(8,4,24,.55) 100%)}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 48%,rgba(8,4,24,.38) 78%,rgba(6,3,18,.62) 100%)}
 .layer{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column}
 .layer>*{pointer-events:auto}
 .panel{background:linear-gradient(180deg,rgba(30,24,58,.92),rgba(14,11,30,.94));border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.07)}
@@ -203,7 +207,6 @@ input{font:inherit}
 .sb{pointer-events:auto;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:linear-gradient(180deg,rgba(40,32,78,.9),rgba(16,12,34,.92));color:var(--gold);box-shadow:0 6px 14px rgba(0,0,0,.45);position:relative}
 .sb small{position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:.06em;color:#e9e2ff;text-shadow:0 1px 3px #000;white-space:nowrap}
 .sb.on{color:#2a1204;background:linear-gradient(180deg,#ffe3a3,#e8a43c);border-color:#fff3d1;box-shadow:0 0 18px rgba(255,190,80,.7)}
-.sb.inv{color:#ffb9a6;border-color:rgba(255,122,89,.6)}
 :root{--mm-top:92px}
 #app.land{--mm-top:68px}
 .buffs{position:absolute;left:var(--gut-l);top:calc(var(--mm-top) + 98px);display:grid;gap:5px;pointer-events:none}
@@ -441,7 +444,6 @@ body{display:flex;align-items:center;justify-content:center}
 
     <div class="buffs" id="buffs"></div>
     <div class="side-btns">
-      <button class="sb inv" id="b-inv" type="button" aria-label="Invasão"><span id="i-inv"></span><small id="l-inv">Dourada</small></button>
       <button class="sb" id="b-auto" type="button" aria-label="Auto caça"><span id="i-auto"></span><small id="l-auto">Auto</small></button>
       <button class="sb" id="b-magnet" type="button" aria-label="Pegar itens"><span id="i-mag"></span><small>Pegar</small></button>
       <button class="sb" id="b-bag" type="button" hidden style="display:none" aria-label="Inventário"><span id="i-bag"></span><small>Inventário</small></button>
@@ -691,7 +693,16 @@ body{display:flex;align-items:center;justify-content:center}
 #app.land .sheet-card.wide .bag-grid .slot svg{width:46%;height:46%}
 
 /* detalhes do item: alinhados com a coluna da bolsa */
-#app.land .sheet-card.wide #sheet-foot{padding-left:calc(var(--gut-l) + var(--invL) + var(--invGap))}
+/* detalhes do item: ocupam a largura toda do cartão, sem faixa roxa vazia ao lado */
+#app.land .sheet-card.wide #sheet-foot{padding:0 var(--gut-r) 10px var(--gut-l)}
+#app.land .sheet-card.wide #sheet-foot .tip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;column-gap:6px}
+#app.land .sheet-card.wide #sheet-foot .tip>.tip-h{grid-column:1;grid-row:1}
+#app.land .sheet-card.wide #sheet-foot .tip>.tip-b{grid-column:1;grid-row:2}
+#app.land .sheet-card.wide #sheet-foot .tip>.psv{grid-column:1;grid-row:3}
+#app.land .sheet-card.wide #sheet-foot .tip>.socks,#app.land .sheet-card.wide #sheet-foot .tip>.sock-pick{grid-column:2;grid-row:1}
+#app.land .sheet-card.wide #sheet-foot .tip>.setbox{grid-column:2;grid-row:2 / span 2;margin:0 10px 8px 0}
+#app.land .sheet-card.wide #sheet-foot .tip>.tip-a{grid-column:1 / -1}
+#app.land .sheet-card.wide #sheet-foot .tip>.tip-empty{grid-column:1 / -1}
 #app.land .sheet-card.wide .tip-a{justify-content:flex-end}
 #app.land .sheet-card.wide .tip-a .btn{flex:0 1 170px}
 
@@ -914,6 +925,9 @@ const MAPS = {
     { kind: 'dragon', name: 'Fênix das Trevas', hp: 14500, dmg: 620, xp: 8400, zen: 35000, color: 0xf59e0b, scale: 1.35 }] }
 };
 ['jungle', 'volcano', 'atlantis'].forEach(k => MAPS[k].mons.forEach(m => { m.hp = Math.round(m.hp * 1.4); m.dmg = Math.round(m.dmg * 1.4); m.xp = Math.round(m.xp * 1.3); m.zen = Math.round(m.zen * 1.3); }));
+/* reforço geral: monstros de todos os mapas (e os Soberanos, que partem deles) ficam mais fortes; recompensa sobe um pouco junto */
+const MON_BOOST = { hp: 1.4, dmg: 1.3, xp: 1.15, zen: 1.15 };
+Object.keys(MAPS).forEach(k => (MAPS[k].mons || []).forEach(m => { m.hp = Math.round(m.hp * MON_BOOST.hp); m.dmg = Math.round(m.dmg * MON_BOOST.dmg); m.xp = Math.round(m.xp * MON_BOOST.xp); m.zen = Math.round(m.zen * MON_BOOST.zen); }));
 MAPS.tower = { name: 'Torre dos Heróis', rec: 'Lv. 60+', mons: [] };
 const MAP_KEYS = ['city', 'lorencia', 'jungle', 'devias', 'volcano', 'atlantis', 'queen_castle', 'acid_mount', 'forgotten_ruins', 'arena', 'tower'];
 /* Soberanos: um chefe único por mapa, com padrões próprios e fase 2 */
@@ -958,7 +972,7 @@ const p = {
   furyT: 0, xpT: 0, spdPot: 0, aspPot: 0, spdT: 0, aspT: 0, autoFarm: false, dead: false,
   kills: 0, bossKills: 0, deaths: 0, maxCombo: 0, totalZen: 0
 };
-const SAVE_FIELDS = ['spdPot', 'aspPot', 'prot', 'pity', 'streak', 'inv', 'eq', 'hpPot', 'mpPot', 'helmLevel', 'bootsLevel', 'helmTier', 'bootsTier', 'altar', 'talents', 'daily', 'id', 'nick', 'classKey', 'level', 'xp', 'xpNext', 'resets', 'zen', 'points', 'str', 'agi', 'vit', 'ene', 'weaponLevel', 'armorLevel', 'accessoryLevel', 'weaponTier', 'armorTier', 'accessoryTier', 'hasWing', 'wingTier', 'wingLevel', 'bless', 'soul', 'chaos', 'phil', 'immo', 'lisa', 'pets', 'pet', 'towerBest', 'autoSell', 'kills', 'bossKills', 'deaths', 'maxCombo', 'totalZen', 'ancFrag'];
+const SAVE_FIELDS = ['spdPot', 'aspPot', 'prot', 'pity', 'streak', 'inv', 'eq', 'hpPot', 'mpPot', 'helmLevel', 'bootsLevel', 'helmTier', 'bootsTier', 'altar', 'talents', 'daily', 'id', 'nick', 'classKey', 'level', 'xp', 'xpNext', 'resets', 'zen', 'points', 'str', 'agi', 'vit', 'ene', 'weaponLevel', 'armorLevel', 'accessoryLevel', 'weaponTier', 'armorTier', 'accessoryTier', 'hasWing', 'wingTier', 'wingLevel', 'bless', 'soul', 'chaos', 'phil', 'immo', 'lisa', 'pets', 'pet', 'towerBest', 'autoSell', 'kills', 'bossKills', 'deaths', 'maxCombo', 'totalZen', 'ancFrag', 'col'];
 const xpFor = lv => Math.round(90 + 3 * Math.pow(lv, 1.9));
 
 const S = { // estado de execução
@@ -1204,6 +1218,16 @@ function ensurePs(it) {
   return it;
 }
 function psHtml(it) { ensurePs(it); const ps = it && it.ps && (it.rar >= 5 ? ANC_PASSIVES[it.ps] : PASSIVES[it.ps]); return ps ? `<div class="psv"><b>✦ ${ps.n}</b><span>${ps.d}</span></div>` : ''; }
+/* ---------- Coleção de Ancestrais + cadeado ---------- */
+function colData() { if (!p.col || typeof p.col !== 'object') p.col = {}; if (!p.col.ps) p.col.ps = {}; if (!p.col.pc) p.col.pc = {}; return p.col; }
+function colBonus() { const c = colData(), r = {}; if (ANC_PS_KEYS.every(k => c.ps[k])) { r.a = 0.03; r.c = 0.01; } if (BAG_SLOTS.every(s => c.pc[s])) { r.d = 0.03; r.h = 0.03; } return r; }
+function colReg(it, quiet) {
+  if (!it || it.rar < 5) return false; ensurePs(it); const c = colData(), np = !c.ps[it.ps], ns = !c.pc[it.slot]; if (!np && !ns) return false;
+  const was = JSON.stringify(colBonus()); c.ps[it.ps] = 1; c.pc[it.slot] = 1;
+  if (!quiet) { toast('📖 Coleção: ' + (np ? ANC_PASSIVES[it.ps].n : 'Peça ' + GSLOT[it.slot]) + ' registrada', '#ff7a5a'); if (JSON.stringify(colBonus()) !== was) toast('🏆 Coleção completa! Bônus permanente ativo', '#ffd23a'); try { recalc(); } catch (e) {} }
+  return true;
+}
+function colScan(boot) { let ch = false; (p.inv || []).concat(Object.values(p.eq || {})).forEach(it => { if (it && colReg(it, true)) ch = true; }); if (ch && !boot) { recalc(); saveGame(); } return ch; }
 const MAX_INV = 60;
 function potPrice(k) { return Math.round((k === 'hp' ? 150 : 120) * (1 + p.level / 30)); }
 function genItem(tier, mode) {
@@ -1248,11 +1272,12 @@ function gearSum() {
   const g = { a: 0, d: 0, h: 0, c: 0, l: 0, mob: 0, mr: 0, cm: 0, rf: 0, str: 0, agi: 0, ene: 0 }, e = p.eq || {};
   for (const k in e) { const it = e[k]; if (!it) continue; g.a += it.a || 0; g.d += it.d || 0; g.h += it.h || 0; g.c += it.c || 0; g.l += it.l || 0; ensureSockets(it).sk.forEach(gm => { if (!gm) return; const f = gemFx(gm, it.slot); for (const q in f) g[q] = (g[q] || 0) + f[q]; }); }
   const sb = setBonusSum(); for (const k in sb) g[k] = (g[k] || 0) + sb[k];
+  const cbn = colBonus(); for (const k in cbn) g[k] = (g[k] || 0) + cbn[k];
   return g;
 }
 const gemStat = k => gearSum()[k] || 0, gst = k => p[k] + gemStat(k);
 function pickItem(dr) {
-  const it = dr.data;
+  const it = dr.data; colReg(it);
   if (it.rar < (p.autoSell || 0)) { const z = itemValue(it); p.zen += z; popup(dr.x, 1.2, dr.z, 'Vendido: +' + fmt(z) + ' Gold', 'tx'); sfx.coin(); return; }
   if (p.inv.length >= MAX_INV) { const z = itemValue(it); p.zen += z; popup(dr.x, 1.2, dr.z, 'Inventário cheio: +' + fmt(z) + ' Gold', 'tx'); sfx.coin(); return; }
   p.inv.push(it); sfx.gem(); toast(RAR[it.rar].n + ': ' + it.name + (it.rar >= 5 && ANC_PASSIVES[ensurePs(it).ps] ? ' ✦ ' + ANC_PASSIVES[it.ps].n : it.rar >= 4 && PASSIVES[ensurePs(it).ps] ? ' ✦ ' + PASSIVES[it.ps].n : ''), RAR[it.rar].c); emit(dr.x, 1, dr.z, RAR[it.rar].hex, 18, 5, 0.7);
@@ -1268,12 +1293,12 @@ function unequip(sl) {
   p.inv.push(it); p.eq[sl] = null; recalc(); saveGame(); updateHud(); say('Item guardado na mochila.');
 }
 function sellItem(i) {
-  const it = p.inv[i]; if (!it) return; const z = itemValue(it); (it.sk || []).forEach(g => { if (g) p[g]++; });
+  const it = p.inv[i]; if (!it) return; if (it.lock) return say('Item trancado 🔒. Destranque para vender.'); const z = itemValue(it); (it.sk || []).forEach(g => { if (g) p[g]++; });
   p.zen += z; p.inv.splice(i, 1); track('sell', 1); sfx.coin(); saveGame(); updateHud(); say('Vendido por ' + fmt(z) + ' Gold.');
 }
 const SALV_W = [{ bless: 70, soul: 25, chaos: 5 }, { bless: 50, soul: 38, chaos: 12 }, { bless: 30, soul: 40, chaos: 24, lisa: 6 }, { soul: 35, chaos: 35, lisa: 20, phil: 8, immo: 2 }, { soul: 20, chaos: 35, lisa: 25, phil: 15, immo: 5 }, { chaos: 25, lisa: 30, phil: 28, immo: 17 }];
 function salvageItem(i) {
-  const it = p.inv[i]; if (!it) return; const r = it.rar, got = {}, add = (g, n) => { got[g] = (got[g] || 0) + n; p[g] = (p[g] || 0) + n; };
+  const it = p.inv[i]; if (!it) return; if (it.lock) return say('Item trancado 🔒. Destranque para desmanchar.'); const r = it.rar, got = {}, add = (g, n) => { got[g] = (got[g] || 0) + n; p[g] = (p[g] || 0) + n; };
   (it.sk || []).forEach(g => { if (g) add(g, 1); });
   const w = SALV_W[r] || SALV_W[0], ks = Object.keys(w), tot = ks.reduce((a, k) => a + w[k], 0);
   const n = [1, 1 + (Math.random() < 0.5 ? 1 : 0), 2, 2 + (Math.random() < 0.5 ? 1 : 0), 3, 4][r] || 1;
@@ -1284,12 +1309,12 @@ function salvageItem(i) {
 }
 function sellRar(r) {
   let z = 0, n = 0;
-  p.inv = p.inv.filter(it => { if (it.rar === r) { z += itemValue(it); n++; (it.sk || []).forEach(g => { if (g) p[g]++; }); return false; } return true; });
+  p.inv = p.inv.filter(it => { if (it.rar === r && !it.lock) { z += itemValue(it); n++; (it.sk || []).forEach(g => { if (g) p[g]++; }); return false; } return true; });
   p.zen += z; track('sell', n); sfx.coin(); saveGame(); updateHud(); say(n + ' item(ns) ' + RAR[r].n.toLowerCase() + '(s) vendidos por ' + fmt(z) + ' Gold.');
 }
 function sellCommons() {
   let z = 0, n = 0;
-  p.inv = p.inv.filter(it => { if (it.rar === 0) { z += itemValue(it); n++; (it.sk || []).forEach(g => { if (g) p[g]++; }); return false; } return true; });
+  p.inv = p.inv.filter(it => { if (it.rar === 0 && !it.lock) { z += itemValue(it); n++; (it.sk || []).forEach(g => { if (g) p[g]++; }); return false; } return true; });
   p.zen += z; track('sell', n); sfx.coin(); saveGame(); updateHud(); say(n + ' item(ns) vendidos por ' + fmt(z) + ' Gold.');
 }
 function recallCity(why) {
@@ -1351,26 +1376,29 @@ function initGL() {
   const canvas = $('#gl');
   scene = new THREE.Scene();
   camera = new THREE.PerspectiveCamera(50, 0.5, 0.1, 400);
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', alpha: false });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  if (renderer.outputEncoding !== undefined) renderer.outputEncoding = THREE.sRGBEncoding;
   clock = new THREE.Clock();
 
-  hemi = new THREE.HemisphereLight(0xffffff, 0x445566, 1.0); scene.add(hemi);
-  sun = new THREE.DirectionalLight(0xffffff, 1.2);
-  sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.04;
-  const sc = sun.shadow.camera; sc.left = -30; sc.right = 30; sc.top = 30; sc.bottom = -30; sc.near = 1; sc.far = 120;
+  hemi = new THREE.HemisphereLight(0xffffff, 0x445566, 1.15); scene.add(hemi);
+  sun = new THREE.DirectionalLight(0xffffff, 1.45);
+  sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.00035; sun.shadow.normalBias = 0.035;
+  const sc = sun.shadow.camera; sc.left = -34; sc.right = 34; sc.top = 34; sc.bottom = -34; sc.near = 1; sc.far = 130;
   scene.add(sun); scene.add(sun.target);
-  rim = new THREE.DirectionalLight(0x99aaff, 0.55); rim.position.set(-20, 14, -22); scene.add(rim);
-  pLight = new THREE.PointLight(0xffd9a8, 0.55, 14, 1.6); scene.add(pLight);
+  rim = new THREE.DirectionalLight(0xa8c4ff, 0.72); rim.position.set(-20, 14, -22); scene.add(rim);
+  pLight = new THREE.PointLight(0xffe0b8, 0.7, 16, 1.5); scene.add(pLight);
 
   // céu
   skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, bot: { value: new THREE.Color() } };
-  skyMesh = new THREE.Mesh(new THREE.SphereGeometry(180, 32, 16), new THREE.ShaderMaterial({
+  skyMesh = new THREE.Mesh(new THREE.SphereGeometry(180, 48, 24), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyU,
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-    fragmentShader: 'uniform vec3 top; uniform vec3 mid; uniform vec3 bot; varying vec3 vP; void main(){ float h = clamp(vP.y,-0.1,1.0); vec3 c = mix(bot, mid, smoothstep(-0.02,0.22,h)); c = mix(c, top, smoothstep(0.18,0.85,h)); gl_FragColor = vec4(c,1.0); }'
+    fragmentShader: 'uniform vec3 top; uniform vec3 mid; uniform vec3 bot; varying vec3 vP; void main(){ float h = clamp(vP.y,-0.15,1.0); vec3 c = mix(bot, mid, smoothstep(-0.05,0.28,h)); c = mix(c, top, smoothstep(0.22,0.92,h)); float hz = exp(-pow((h-0.08)*5.5,2.0))*0.18; c += vec3(1.0,0.72,0.42)*hz; gl_FragColor = vec4(c,1.0); }'
   }));
   skyMesh.renderOrder = -10; skyMesh.frustumCulled = false; scene.add(skyMesh);
 
@@ -1380,17 +1408,17 @@ function initGL() {
     sp[i * 3] = Math.cos(a) * Math.cos(e) * R; sp[i * 3 + 1] = Math.sin(e) * R; sp[i * 3 + 2] = Math.sin(a) * Math.cos(e) * R;
   }
   const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.BufferAttribute(sp, 3));
-  stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xffffff, size: 2.2, sizeAttenuation: false, transparent: true, opacity: 0.6, fog: false, depthWrite: false }));
+  stars = new THREE.Points(sg, new THREE.PointsMaterial({ color: 0xfff6e8, size: 2.6, sizeAttenuation: false, transparent: true, opacity: 0.72, fog: false, depthWrite: false, blending: THREE.AdditiveBlending }));
   stars.frustumCulled = false; scene.add(stars);
 
   sunSprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: 0xffe0b0, fog: false, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
   sunSprite.scale.set(70, 70, 1); scene.add(sunSprite);
 
   // chão
-  groundMesh = new THREE.Mesh(new THREE.CircleGeometry(95, 64), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.02 }));
+  groundMesh = new THREE.Mesh(new THREE.CircleGeometry(95, 80), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.06 }));
   groundMesh.rotation.x = -PI / 2; groundMesh.receiveShadow = true; scene.add(groundMesh);
 
-  targetRing = new THREE.Mesh(new THREE.RingGeometry(0.34, 0.56, 32), new THREE.MeshBasicMaterial({ color: 0xffe08a, side: THREE.DoubleSide, transparent: true, opacity: 0.9, depthWrite: false }));
+  targetRing = new THREE.Mesh(new THREE.RingGeometry(0.32, 0.58, 48), new THREE.MeshBasicMaterial({ color: 0xffe8a0, side: THREE.DoubleSide, transparent: true, opacity: 0.92, depthWrite: false, blending: THREE.AdditiveBlending }));
   targetRing.rotation.x = -PI / 2; targetRing.visible = false; scene.add(targetRing);
 
   initParticles();
@@ -1407,12 +1435,12 @@ function setupComposer() {
     if (!(THREE.EffectComposer && THREE.RenderPass && THREE.UnrealBloomPass && THREE.ShaderPass)) return;
     composer = new THREE.EffectComposer(renderer);
     composer.addPass(new THREE.RenderPass(scene, camera));
-    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.32, 0.55, 0.9);
+    bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.48, 0.62, 0.78);
     composer.addPass(bloomPass);
     gradePass = new THREE.ShaderPass({
-      uniforms: { tDiffuse: { value: null }, sat: { value: 1.05 }, exposure: { value: 0.72 }, tint: { value: new THREE.Color(1, 1, 1) } },
+      uniforms: { tDiffuse: { value: null }, sat: { value: 1.14 }, exposure: { value: 0.82 }, tint: { value: new THREE.Color(1, 1, 1) } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-      fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat; uniform float exposure; uniform vec3 tint; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb * exposure; c = c/(1.0+c*0.35); c = pow(c, vec3(1.12)); float l = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l), c, sat); c = (c-.5)*1.12+.5; c *= tint; vec2 d = vUv-.5; c *= 1.0-dot(d,d)*1.1; gl_FragColor = vec4(c,1.0); }'
+      fragmentShader: 'uniform sampler2D tDiffuse; uniform float sat; uniform float exposure; uniform vec3 tint; varying vec2 vUv; void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb * exposure; c = c/(1.0+c*0.28); c = pow(max(c,0.0), vec3(1.05)); float l = dot(c, vec3(.299,.587,.114)); c = mix(vec3(l), c, sat); c = (c-.5)*1.16+.5; c *= tint; vec2 d = vUv-.5; float vig = 1.0 - dot(d,d)*1.25; c *= mix(0.92,1.0,vig); c = mix(c, c*c*(3.0-2.0*c), 0.08); gl_FragColor = vec4(clamp(c,0.0,1.0),1.0); }'
     });
     composer.addPass(gradePass);
   } catch (e) { composer = null; }
@@ -1435,7 +1463,7 @@ function initParticles() {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(PT.pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(PT.col, 3));
-  particles = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.55, map: glowTexture(), vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true }));
+  particles = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.62, map: glowTexture(), vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, opacity: 0.95 }));
   particles.frustumCulled = false; scene.add(particles);
 }
 function emit(x, y, z, color, n = 10, speed = 5, life = 0.6, grav = 9, up = 2) {
@@ -1469,7 +1497,7 @@ function initAmbient() {
   const pos = new Float32Array(AN * 3), r = rng(33);
   for (let i = 0; i < AN; i++) { pos[i * 3] = (r() - 0.5) * 60; pos[i * 3 + 1] = r() * 16; pos[i * 3 + 2] = (r() - 0.5) * 60; }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  ambPts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.28, map: glowTexture(), color: 0xffffff, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }));
+  ambPts = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.34, map: glowTexture(), color: 0xffffff, transparent: true, opacity: 0.88, blending: THREE.AdditiveBlending, depthWrite: false }));
   ambPts.frustumCulled = false; scene.add(ambPts);
   ambCfg = { vy: 0.3, wob: 0.5 };
 }
@@ -1502,7 +1530,7 @@ function M(color, o = {}) {
   return _mats[k] || (_mats[k] = mk(color, o));
 }
 function mk(color, o = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness: o.r ?? 0.6, metalness: o.m ?? 0.1, emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 0, transparent: !!o.t, opacity: o.o ?? 1, side: o.ds ? THREE.DoubleSide : THREE.FrontSide, flatShading: !!o.f });
+  return new THREE.MeshStandardMaterial({ color, roughness: o.r ?? 0.52, metalness: o.m ?? 0.18, emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 0, transparent: !!o.t, opacity: o.o ?? 1, side: o.ds ? THREE.DoubleSide : THREE.FrontSide, flatShading: !!o.f });
 }
 const GL = (o = {}) => new THREE.MeshBasicMaterial({ color: o.c ?? 0xffffff, transparent: true, opacity: o.o ?? 0.8, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
 function G(key, fn) { return _geo[key] || (_geo[key] = fn()); }
@@ -1619,20 +1647,20 @@ function groundTex(key) {
 function applyTheme(key) {
   const th = THEMES[key] || THEMES.lorencia;
   const dk = (hex, k) => new THREE.Color(hex).multiplyScalar(k);
-  const dim = composer ? 1 : 0.7;
-  skyU.top.value.copy(dk(th.top, 0.7)); skyU.mid.value.copy(dk(th.mid, 0.5)); skyU.bot.value.copy(dk(th.bot, 0.42));
-  scene.fog = new THREE.FogExp2(dk(th.fog, 0.42).getHex(), th.fogD * 1.15);
-  hemi.color.setHex(th.hemi[0]); hemi.groundColor.setHex(th.hemi[1]); hemi.intensity = th.hemi[2] * 0.5 * dim;
-  sun.color.setHex(th.sun[0]); sun.intensity = th.sun[1] * 0.75 * dim; rim.color.setHex(th.rim); rim.intensity = 0.4;
-  pLight.color.setHex(th.sun[0]);
-  stars.material.opacity = th.stars; stars.visible = th.stars > 0;
-  sunSprite.material.color.setHex(th.sun[0]); sunSprite.material.opacity = 0.45;
+  const dim = composer ? 1 : 0.75;
+  skyU.top.value.copy(dk(th.top, 0.78)); skyU.mid.value.copy(dk(th.mid, 0.58)); skyU.bot.value.copy(dk(th.bot, 0.48));
+  scene.fog = new THREE.FogExp2(dk(th.fog, 0.48).getHex(), th.fogD * 1.05);
+  hemi.color.setHex(th.hemi[0]); hemi.groundColor.setHex(th.hemi[1]); hemi.intensity = th.hemi[2] * 0.62 * dim;
+  sun.color.setHex(th.sun[0]); sun.intensity = th.sun[1] * 0.95 * dim; rim.color.setHex(th.rim); rim.intensity = 0.58 * dim;
+  pLight.color.setHex(th.sun[0]); pLight.intensity = 0.75 * dim;
+  stars.material.opacity = Math.min(1, th.stars * 1.25); stars.visible = th.stars > 0;
+  sunSprite.material.color.setHex(th.sun[0]); sunSprite.material.opacity = 0.58;
   if (gradePass) gradePass.uniforms.tint.value.setRGB(th.tint[0], th.tint[1], th.tint[2]);
   setAmbient(th.amb);
   const gt = groundTex(key);
   const gm = groundMesh.material; if (gm.map) gm.map.dispose();
-  gm.map = gt.t; gm.emissiveMap = gt.et || null; gm.emissive.setHex(gt.et ? 0xffffff : 0x000000); gm.emissiveIntensity = gt.et ? 1.35 : 0; gm.needsUpdate = true;
-  groundMesh.material.color.setHex(0x9a9a9a);
+  gm.map = gt.t; gm.emissiveMap = gt.et || null; gm.emissive.setHex(gt.et ? 0xffffff : 0x000000); gm.emissiveIntensity = gt.et ? 1.55 : 0; gm.needsUpdate = true;
+  groundMesh.material.color.setHex(0xa8a8a8);
 }
 /* =====================================================================
    MODELOS 3D — heróis (rig de grupos), armas, asas, monstros, chefes
@@ -3433,10 +3461,6 @@ function randomInvasionTick(dt) {
   S.riT = 300 + Math.random() * 300;
   if (Math.random() < 0.25) shadowInvasion(true); else goldenInvasion();
 }
-function cycleInvasion() {
-  if (S.invasion) { toast('Invasão em andamento', '#ffb9a6'); return; }
-  goldenInvasion();
-}
 
 /* ---------- Torre Infinita ---------- */
 function towerDefs() {
@@ -4063,15 +4087,15 @@ function renderMenu() {
 function startNew() {
   if (!CLASSES[S.selClass]) S.selClass = 'DK';
   const c = CLASSES[S.selClass];
-  Object.assign(p, { pity: 0, streak: null, inv: [], eq: {}, hpPot: 15, mpPot: 15, ancFrag: 0, talents: { a: 0, b: 0, c: 0, d: 0, e: 0 }, daily: null, id: 'h' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), nick: ($('#nick').value || 'Herói').trim().slice(0, 14) || 'Herói', classKey: S.selClass, level: 1, xp: 0, xpNext: xpFor(1), resets: 0, zen: 3500, points: 0, str: c.str, agi: c.agi, vit: c.vit, ene: c.ene,
+  Object.assign(p, { pity: 0, streak: null, inv: [], eq: {}, col: null, hpPot: 15, mpPot: 15, ancFrag: 0, talents: { a: 0, b: 0, c: 0, d: 0, e: 0 }, daily: null, id: 'h' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36), nick: ($('#nick').value || 'Herói').trim().slice(0, 14) || 'Herói', classKey: S.selClass, level: 1, xp: 0, xpNext: xpFor(1), resets: 0, zen: 3500, points: 0, str: c.str, agi: c.agi, vit: c.vit, ene: c.ene,
     weaponLevel: 0, armorLevel: 0, accessoryLevel: 0, weaponTier: 0, armorTier: 0, accessoryTier: 0, helmLevel: 0, bootsLevel: 0, helmTier: 0, bootsTier: 0, altar: {}, hasWing: false, wingTier: 0, wingLevel: 0, bless: 1, soul: 1, chaos: 0, phil: 0, immo: 0, lisa: 0, prot: 0, pets: [0, 0, 0, 0], pet: -1, towerBest: 0, autoSell: 0, furyT: 0, xpT: 0, spdPot: 0, aspPot: 0, spdT: 0, aspT: 0, autoFarm: false, dead: false, kills: 0, bossKills: 0, deaths: 0, maxCombo: 0, totalZen: 0 });
   recalc(); p.hp = p.maxHp; p.mp = p.maxMp; enterGame();
 }
 function continueGame(id) { p.phil = p.immo = p.lisa = 0; p.ancFrag = 0; p.pets = [0, 0, 0, 0]; p.pet = -1; p.towerBest = 0; p.autoSell = 0; p.prot = 0; p.pity = 0; p.streak = null; p.helmLevel = 0; p.bootsLevel = 0; p.helmTier = 0; p.bootsTier = 0; p.altar = {};
   const sv = loadRoster().heroes.find(h => h.id === id); if (!sv) return;
-  p.talents = { a: 0, b: 0, c: 0, d: 0, e: 0 }; p.daily = null; p.inv = []; p.eq = {}; p.hpPot = 15; p.mpPot = 15;
+  p.talents = { a: 0, b: 0, c: 0, d: 0, e: 0 }; p.daily = null; p.inv = []; p.eq = {}; p.col = null; p.hpPot = 15; p.mpPot = 15;
   SAVE_FIELDS.forEach(k => { if (sv[k] !== undefined) p[k] = sv[k]; }); p.ancFrag = p.ancFrag || 0;
-  p.id = sv.id; p.talents = Object.assign({ a: 0, b: 0, c: 0, d: 0, e: 0 }, p.talents || {}); if (!CLASSES[p.classKey]) p.classKey = 'DK'; if (!Array.isArray(p.inv)) p.inv = []; if (!p.eq || typeof p.eq !== 'object') p.eq = {};
+  p.id = sv.id; colScan(true); p.talents = Object.assign({ a: 0, b: 0, c: 0, d: 0, e: 0 }, p.talents || {}); if (!CLASSES[p.classKey]) p.classKey = 'DK'; if (!Array.isArray(p.inv)) p.inv = []; if (!p.eq || typeof p.eq !== 'object') p.eq = {};
   if (p.hasWing && p.wingTier < 1) p.wingTier = 1;
   p.xpNext = xpFor(p.level); p.furyT = 0; p.xpT = 0; p.spdT = 0; p.aspT = 0; p.spdPot = p.spdPot || 0; p.aspPot = p.aspPot || 0; p.autoFarm = false; p.dead = false;
   p.kills = p.kills || 0; p.bossKills = p.bossKills || 0; p.deaths = p.deaths || 0; p.maxCombo = p.maxCombo || 0; p.totalZen = p.totalZen || 0;
@@ -4128,7 +4152,7 @@ function updateHud(force) {
 }
 
 /* ---------- janelas (sheets) ---------- */
-const SHEETS = { bag: 'Inventário', hero: 'Herói', forge: 'Forja', shop: 'Loja do ferreiro', stones: 'Troca de pedras', quests: 'Missões do dia', maps: 'Mapas' };
+const SHEETS = { bag: 'Inventário', hero: 'Herói', forge: 'Forja', shop: 'Loja do ferreiro', stones: 'Troca de pedras', quests: 'Missões do dia', col: 'Coleção de Ancestrais', maps: 'Mapas' };
 function openSheet(k) { if (S.sheet === k) { closeSheet(); return; } S.sheet = k; S.sheetMsg = ''; S.bagSel = null; $('#sheet').hidden = false; renderSheet(); document.querySelectorAll('.tab').forEach(t => t.classList.toggle('on', t.dataset.sheet === k)); }
 function closeSheet() { S.sheet = null; $('#sheet').hidden = true; document.querySelectorAll('.tab').forEach(t => t.classList.remove('on')); }
 function pips(n) { let s = '<div class="pips" aria-hidden="true">'; for (let i = 0; i < 18; i++) s += `<i class="${i < n ? 'on' : ''}"></i>`; return s + '</div>'; }
@@ -4284,7 +4308,7 @@ function renderSheet() {
       const it = p.inv[i];
       if (!it) { h += `<div class="slot"></div>`; continue; }
       const eq = p.eq[it.slot], up = !eq || sc(it) > sc(eq), on = sel && sel.i === i;
-      h += `<button class="slot has ${on ? 'sel' : ''}" style="--rc:${RAR[it.rar].c}" data-r="${it.rar}" data-act="selbag" data-i="${i}" type="button" aria-label="${it.name}">${ic3(sic(it.slot), 26, it)}${sockPips(it)}<span class="${up ? 'up' : 'dn'}">${up ? '▲' : '▼'}</span></button>`;
+      h += `<button class="slot has ${on ? 'sel' : ''}" style="--rc:${RAR[it.rar].c}" data-r="${it.rar}" data-act="selbag" data-i="${i}" type="button" aria-label="${it.name}">${ic3(sic(it.slot), 26, it)}${sockPips(it)}${it.lock ? '<span class="lk">🔒</span>' : ''}<span class="${up ? 'up' : 'dn'}">${up ? '▲' : '▼'}</span></button>`;
     }
     h += `</div></div></div>`;
     let tipIt = null, isEq = false;
@@ -4303,18 +4327,27 @@ function renderSheet() {
             : `<div class="sock-pick">${Object.keys(GEM).map(k => `<button class="btn sm" style="color:${GEM[k].c}" data-act="gem" data-g="${k}" type="button" ${(p[k] || 0) < 1 ? 'disabled' : ''}>${GEM[k].n} ×${p[k] || 0}<small>${gemTxt(k, tipIt.slot)}</small></button>`).join('')}</div>`;
         }
       }
-      const acts = isEq ? `<button class="btn sm" data-act="unequip" data-k="${sel.eq}" type="button">Tirar</button><button class="btn sm" data-act="closetip" type="button">Fechar</button>` : `<button class="btn sm primary" data-act="equip" data-i="${sel.i}" type="button">Equipar</button><button class="btn sm" data-act="sellitem" data-i="${sel.i}" type="button">Vender</button><button class="btn sm ${tipIt.rar >= 4 ? 'cy' : ''}" data-act="salvage" data-i="${sel.i}" type="button">${tipIt.rar >= 4 && S.salvC === sel.i ? 'Confirmar desmanche' : 'Desmanchar'}</button><button class="btn sm" data-act="closetip" type="button">Fechar</button>`;
-      foot += `<div class="tip" data-r="${tipIt.rar}" style="--rc:${RAR[tipIt.rar].c}"><div class="tip-h"><div class="ico" style="color:var(--rc)">${ic3(sic(tipIt.slot), 22, tipIt)}</div><div class="grow"><h3>${tipIt.name}</h3><small>${RAR[tipIt.rar].n} · ${GSLOT[tipIt.slot]}${tipIt.rar >= 5 && ANC_PASSIVES[ensurePs(tipIt).ps] ? ' · ✦ ' + ANC_PASSIVES[tipIt.ps].n : tipIt.rar >= 4 && PASSIVES[ensurePs(tipIt).ps] ? ' · ✦ ' + PASSIVES[tipIt.ps].n : ''}${isEq ? ' · Equipado' : ''}${isEq ? '' : ' · ' + fmt(itemValue(tipIt)) + ' Gold'}</small></div></div><div class="tip-b">${rows}</div>${psHtml(tipIt)}${sockHtml}${setHtml(tipIt)}<div class="tip-a">${acts}</div></div>`;
+      const acts = isEq ? `<button class="btn sm" data-act="unequip" data-k="${sel.eq}" type="button">Tirar</button><button class="btn sm" data-act="closetip" type="button">Fechar</button>` : `<button class="btn sm primary" data-act="equip" data-i="${sel.i}" type="button">Equipar</button><button class="btn sm ${tipIt.lock ? 'cy' : ''}" data-act="lock" data-i="${sel.i}" type="button">${tipIt.lock ? '🔒 Trancado' : '🔓 Trancar'}</button><button class="btn sm" data-act="sellitem" data-i="${sel.i}" type="button" ${tipIt.lock ? 'disabled' : ''}>Vender</button><button class="btn sm ${tipIt.rar >= 4 ? 'cy' : ''}" data-act="salvage" data-i="${sel.i}" type="button" ${tipIt.lock ? 'disabled' : ''}>${tipIt.rar >= 4 && S.salvC === sel.i ? 'Confirmar desmanche' : 'Desmanchar'}</button><button class="btn sm" data-act="closetip" type="button">Fechar</button>`;
+      foot += `<div class="tip" data-r="${tipIt.rar}" style="--rc:${RAR[tipIt.rar].c}"><div class="tip-h"><div class="ico" style="color:var(--rc)">${ic3(sic(tipIt.slot), 22, tipIt)}</div><div class="grow"><h3>${tipIt.name}</h3><small>${RAR[tipIt.rar].n} · ${GSLOT[tipIt.slot]}${tipIt.rar >= 5 && ANC_PASSIVES[ensurePs(tipIt).ps] ? ' · ✦ ' + ANC_PASSIVES[tipIt.ps].n : tipIt.rar >= 4 && PASSIVES[ensurePs(tipIt).ps] ? ' · ✦ ' + PASSIVES[tipIt.ps].n : ''}${tipIt.lock ? ' · 🔒' : ''}${isEq ? ' · Equipado' : ''}${isEq ? '' : ' · ' + fmt(itemValue(tipIt)) + ' Gold'}</small></div></div><div class="tip-b">${rows}</div>${psHtml(tipIt)}${sockHtml}${setHtml(tipIt)}<div class="tip-a">${acts}</div></div>`;
     } else {
       foot += `<div class="tip"><div class="tip-empty">${p.inv.length ? 'Toque em um item para ver os detalhes.' : 'Inventário vazio. Itens caem dos monstros; chefes e Soberanos soltam os melhores.'}</div></div>`;
     }
-    if (p.inv.some(it => it.rar === 0)) h += `<button class="btn sm" data-act="sellcommon" type="button">Vender todos os comuns</button>`;
+    if (p.inv.some(it => it.rar === 0 && !it.lock)) h += `<button class="btn sm" data-act="sellcommon" type="button">Vender todos os comuns</button>`;
     [[1, 'azuis', '#5eb0ff'], [2, 'roxos', '#c084fc'], [3, 'lendários', '#ffc24a']].forEach(([r, nm, col]) => {
-      const L = p.inv.filter(it => it.rar === r); if (!L.length) return;
+      const L = p.inv.filter(it => it.rar === r && !it.lock); if (!L.length) return;
       const z = L.reduce((a, it) => a + itemValue(it), 0), cf = S.qs === r;
       h += `<button class="btn sm" style="border-color:${col};color:${col}" data-act="sellrar" data-r="${r}" type="button">${cf ? 'Confirmar: vender ' + L.length + ' ' + nm + ' por ' + fmt(z) : 'Venda rápida: ' + nm + ' (' + L.length + ')'}</button>`;
     });
     h += `<button class="btn sm" data-act="autosell" type="button">Venda automática: ${['Desligada', 'Comuns', 'Comuns e raros', 'Até épicos'][p.autoSell || 0]}</button>`;
+    { const cc = colData(); h += `<button class="btn sm" data-act="opencol" type="button">📖 Coleção de Ancestrais (${ANC_PS_KEYS.filter(x => cc.ps[x]).length + BAG_SLOTS.filter(x => cc.pc[x]).length}/${ANC_PS_KEYS.length + BAG_SLOTS.length})</button>`; }
+  } else if (k === 'col') {
+    colScan(); const sic = sl => sl === 'weapon' ? cfg().icon : sl === 'armor' ? 'chest' : sl === 'acc' ? 'ring' : sl === 'cape' ? 'wing' : sl; const c = colData(), cb = colBonus(), np = ANC_PS_KEYS.filter(x => c.ps[x]).length, ns = BAG_SLOTS.filter(x => c.pc[x]).length;
+    h += `<div class="note"><b>Coleção de Ancestrais.</b> Todo item Ancestral que você encontra fica registrado aqui para sempre, mesmo se for vendido ou desmanchado. Complete cada grupo para ganhar um bônus permanente pequeno.</div>`;
+    h += `<div class="row"><div class="grow"><h3>Passivas <span class="num" style="color:var(--gold)">${np}/${ANC_PS_KEYS.length}</span></h3><p>Completa: ATK +3% e Crítico +1%. ${cb.a ? '<b style="color:var(--ok)">Ativo</b>' : ''}</p></div></div>`;
+    ANC_PS_KEYS.forEach(x => { const on = c.ps[x], P = ANC_PASSIVES[x]; h += `<div class="row" style="${on ? '' : 'opacity:.45'}"><div class="ico" style="color:#ff4a1a">${on ? ic('star', 20) : '🔒'}</div><div class="grow"><h3>${on ? P.n : '???'}</h3><p>${on ? P.d : 'Ainda não encontrada.'}</p></div></div>`; });
+    h += `<div class="row"><div class="grow"><h3>Peças <span class="num" style="color:var(--gold)">${ns}/${BAG_SLOTS.length}</span></h3><p>Completa: DEF +3% e Vida +3%. ${cb.d ? '<b style="color:var(--ok)">Ativo</b>' : ''}</p></div></div>`;
+    h += `<div class="colg">${BAG_SLOTS.map(s => `<div class="colp ${c.pc[s] ? 'on' : ''}">${c.pc[s] ? ic2(sic(s), 24) : '🔒'}<span>${GSLOT[s]}</span></div>`).join('')}</div>`;
+    h += `<button class="btn sm" data-act="colback" type="button">Voltar à bolsa</button>`;
   } else if (k === 'stones') {
     h += `<div class="gems"><div class="gem" style="color:#ff8ad8">${ic('gem', 22)}Quebrada<b class="num">${p.bless}</b></div><div class="gem" style="color:#b07aff">${ic('gem', 22)}Ametista<b class="num">${p.soul}</b></div><div class="gem" style="color:#ff6b6b">${ic('gem', 22)}Rubi<b class="num">${p.chaos}</b></div><div class="gem" style="color:#d6dde8">${ic('gem', 22)}Lisa<b class="num">${p.lisa || 0}</b></div><div class="gem" style="color:#ffb347">${ic('gem', 22)}Filosofal<b class="num">${p.phil || 0}</b></div><div class="gem" style="color:#67e8f9">${ic('gem', 22)}Imortalid.<b class="num">${p.immo || 0}</b></div><div class="gem anc-gem" style="color:#ff2a3a">${ic('gem', 22)}Ancestral<b class="num">${p.ancFrag || 0}</b></div></div>`;
     h += `<div class="note"><b>Trocas de end-game.</b> Converta pedras sobrando, funda especiais e invoque a Invasão Ancestral. Fragmentos Ancestrais: <b class="num">${p.ancFrag || 0}</b>/5. Eles também encaixam em equipamentos (3 atributos e brilho vermelho) e saem ao desmanchar itens Ancestrais (sempre) e Míticos (25% de chance).</div>`;
@@ -4433,6 +4466,9 @@ function sheetClick(e) {
   else if (a === 'unequip') { unequip(t.dataset.k); S.bagSel = null; renderSheet(); }
   else if (a === 'salvage') { const i = +t.dataset.i, it = p.inv[i]; if (it && it.rar >= 4 && S.salvC !== i) { S.salvC = i; renderSheet(); } else { S.salvC = null; salvageItem(i); S.bagSel = null; renderSheet(); } }
   else if (a === 'sellitem') { sellItem(+t.dataset.i); S.bagSel = null; renderSheet(); }
+  else if (a === 'lock') { const it = p.inv[+t.dataset.i]; if (it) { it.lock = !it.lock; S.salvC = null; saveGame(); say(it.lock ? 'Item trancado 🔒' : 'Item destrancado.'); } }
+  else if (a === 'opencol') openSheet('col');
+  else if (a === 'colback') openSheet('bag');
   else if (a === 'sellcommon') sellCommons();
   else if (a === 'closetip') { S.salvC = null; S.bagSel = null; S.qs = null; renderSheet(); }
   else if (a === 'sellrar') { const r = +t.dataset.r; if (S.qs === r) { S.qs = null; S.bagSel = null; sellRar(r); renderSheet(); } else { S.qs = r; renderSheet(); } }
@@ -4464,7 +4500,7 @@ function sheetClick(e) {
     } else if (i === 'forge_anc') {
       if ((p.ancFrag || 0) < 5) return say('Precisa de 5 Fragmentos Ancestrais.');
       if (p.inv.length >= MAX_INV) return say('Inventário cheio.');
-      p.ancFrag -= 5; const it = genItem(mapTierIdx(), 'anc'); p.inv.push(it); levelUpFx(0xff4a1a); levelUpFx(0xffd23a); sfx.gem();
+      p.ancFrag -= 5; const it = genItem(mapTierIdx(), 'anc'); p.inv.push(it); colReg(it); levelUpFx(0xff4a1a); levelUpFx(0xffd23a); sfx.gem();
       toast('🔥 Item Ancestral forjado! 🔥', '#ff4a1a'); say('Forjado: ' + it.name + (ANC_PASSIVES[it.ps] ? ' — ' + ANC_PASSIVES[it.ps].n : ''));
     } else if (i === 'inv_anc') { closeSheet(); shadowInvasion(); return; }
     else if (i === 'burn' && need('bless', 20)) { take('bless', 20); p.zen += 8000; if (p.level < 400) gainXp(Math.round(p.xpNext * 0.05)); say('Queimou 20 Quebradas: +8.000 Gold' + (p.level < 400 ? ' e um pouco de XP.' : '.')); }
@@ -4508,7 +4544,7 @@ function bindInput() {
   // botões
   const hold = (el, fn) => { let iv = null; const stop = () => { clearInterval(iv); iv = null; }; el.addEventListener('pointerdown', e => { e.preventDefault(); fn(); if (!iv) iv = setInterval(fn, 120); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, stop)); };
   hold($('#b-atk'), doAttack); $('#b-skill').onclick = () => useSkill(); $('#b-skill2').onclick = () => castExtra(2); $('#b-skill3').onclick = () => castExtra(3); $('#b-skill4').onclick = () => castExtra(4); $('#b-pet').onclick = petCycle; $('#b-bag').onclick = () => openSheet('bag'); $('#b-hp').onclick = () => usePot('hp'); $('#b-mp').onclick = () => usePot('mp');
-  $('#b-inv').onclick = cycleInvasion; $('#b-inv').oncontextmenu = e => e.preventDefault(); $('#b-auto').onclick = () => { p.autoFarm = !p.autoFarm; if (!p.autoFarm) S.engage = false; toast(p.autoFarm ? 'Caça automática ligada' : 'Caça automática desligada'); updateHud(); };
+  $('#b-auto').onclick = () => { p.autoFarm = !p.autoFarm; if (!p.autoFarm) S.engage = false; toast(p.autoFarm ? 'Caça automática ligada' : 'Caça automática desligada'); updateHud(); };
   $('#b-magnet').onclick = () => { S.magnetT = Math.min(8, (S.magnetT || 0) + 3.5); toast(S.magnetT > 4 ? 'Ímã reforçado!' : 'Recolhendo itens', '#9ff5c8'); };
   $('#h-mapbtn').onclick = () => openSheet('maps'); $('#b-dodge').addEventListener('pointerdown', e => { e.preventDefault(); doDodge(); }); document.querySelectorAll('.rb,.sb,.tab').forEach(b => { b.tabIndex = -1; });
   document.querySelectorAll('.tab').forEach(t => t.onclick = () => openSheet(t.dataset.sheet));
@@ -4580,7 +4616,7 @@ function boot() {
   try {
     if (typeof THREE === 'undefined') throw new Error('Não foi possível carregar o motor 3D (three.js). Verifique sua conexão e recarregue a página.');
     $('#h-zico').innerHTML = ic('coin', 17); $('#h-sico').innerHTML = ic('swap', 18); $('#h-mico').innerHTML = ic('map', 16);
-    $('#i-inv').innerHTML = ic('skull', 24); $('#i-auto').innerHTML = ic('auto', 24); $('#i-mag').innerHTML = ic('magnet', 24);
+    $('#i-auto').innerHTML = ic('auto', 24); $('#i-mag').innerHTML = ic('magnet', 24);
     $('#i-atk').innerHTML = ic('sword', 30); $('#i-skill').innerHTML = ic('star', 26); $('#i-skill2').innerHTML = ic('flame', 20); $('#i-skill3').innerHTML = ic('gem', 20); $('#i-skill4').innerHTML = ic('star', 20); $('#i-pet').innerHTML = ic('hero', 18); $('#i-bag').innerHTML = ic('bag', 24); $('#i-hp').innerHTML = ic('drop', 22); $('#i-mp').innerHTML = ic('flask', 22);
     $('#sheet-x').innerHTML = ic('x', 18);
     const tabIc = ['hero', 'bag', 'anvil', 'bag', 'gem', 'scroll', 'map']; $('#i-dodge').innerHTML = ic('roll', 22); document.querySelectorAll('.tab .t-ico').forEach((el, i) => el.innerHTML = ic(tabIc[i], 22));
