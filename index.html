@@ -433,7 +433,7 @@ body{display:flex;align-items:center;justify-content:center}
       <div class="hud-right">
         <div class="rrow"><button class="chip panel btnlike" type="button" id="h-swap" aria-label="Trocar personagem"><span id="h-sico"></span></button><div class="chip panel num"><span id="h-zico"></span><b id="h-zen">0</b></div></div>
         <button class="chip panel btnlike" type="button" id="h-mapbtn" hidden style="display:none"><span id="h-mico"></span><span id="h-map">Cidade Real</span></button>
-        <div class="zoomrow"><button class="chip panel btnlike" type="button" id="h-zo" aria-label="Afastar câmera">−</button><button class="chip panel btnlike" type="button" id="h-zi" aria-label="Aproximar câmera">+</button></div>
+        <div class="zoomrow"><button class="chip panel btnlike" type="button" id="h-zo" aria-label="Afastar câmera">−</button><button class="chip panel btnlike" type="button" id="h-zi" aria-label="Aproximar câmera">+</button><button class="chip panel btnlike" type="button" id="h-cr" aria-label="Resetar câmera">⟲</button></div>
       </div>
     </div>
     <div class="sov" id="sov" hidden></div>
@@ -449,11 +449,11 @@ body{display:flex;align-items:center;justify-content:center}
 
     <div id="joyzone"></div><div id="joy"><div class="joy-base"></div><div class="joy-knob" id="joy-knob"></div></div>
     <div id="acts">
-      <button class="rb skill4" id="b-skill4" type="button" aria-label="Habilidade 4"><span id="i-skill4"></span><small id="l-skill4">Skill 4</small></button>
-      <button class="rb skill3" id="b-skill3" type="button" aria-label="Habilidade 3"><span id="i-skill3"></span><small id="l-skill3">Skill 3</small></button>
-      <button class="rb skill2" id="b-skill2" type="button" aria-label="Habilidade 2"><span id="i-skill2"></span><small id="l-skill2">Skill 2</small></button>
+      <button class="rb skill4" id="b-skill4" type="button" aria-label="Habilidade 4"><span id="i-skill4"></span><small id="l-skill4">Hab. 4</small></button>
+      <button class="rb skill3" id="b-skill3" type="button" aria-label="Habilidade 3"><span id="i-skill3"></span><small id="l-skill3">Hab. 3</small></button>
+      <button class="rb skill2" id="b-skill2" type="button" aria-label="Habilidade 2"><span id="i-skill2"></span><small id="l-skill2">Hab. 2</small></button>
       <button class="rb pet" id="b-pet" type="button" aria-label="Pet"><span id="i-pet"></span><small id="l-pet">Pet</small></button>
-      <button class="rb skill" id="b-skill" type="button" aria-label="Habilidade"><span id="i-skill"></span><small id="l-skill">Skill</small></button>
+      <button class="rb skill" id="b-skill" type="button" aria-label="Habilidade"><span id="i-skill"></span><small id="l-skill">Habilidade</small></button>
       <button class="rb hp" id="b-hp" type="button" aria-label="Poção de vida"><span id="i-hp"></span><small id="n-hp" class="num">0</small></button>
       <button class="rb dodge" id="b-dodge" type="button" aria-label="Rolar"><span id="i-dodge"></span><small>Rolar</small></button>
       <button class="rb atk" id="b-atk" type="button" aria-label="Atacar"><span id="i-atk"></span><small>Atacar</small></button>
@@ -650,6 +650,7 @@ body{display:flex;align-items:center;justify-content:center}
 @keyframes ancRed{0%,100%{box-shadow:0 0 3px 0 rgba(255,42,58,.55),inset 0 0 5px rgba(255,42,58,.55);filter:brightness(.9)}50%{box-shadow:0 0 18px 6px rgba(255,42,58,1),inset 0 0 11px rgba(255,110,120,.95);filter:brightness(1.6)}}
 @keyframes ancDot{0%,100%{box-shadow:0 0 2px 0 rgba(255,42,58,.6);filter:brightness(.9)}50%{box-shadow:0 0 8px 3px rgba(255,42,58,1);filter:brightness(1.6)}}
 .sock.anc-gem{border-color:#ff2a3a;border-style:solid;animation:ancRed 1.1s ease-in-out infinite}
+.gem.anc-gem{border:1px solid #ff2a3a;animation:ancRed 1.1s ease-in-out infinite}
 .sp i.anc{animation:ancDot 1.1s ease-in-out infinite}
 #app.land .pouch{height:44px;padding:2px 6px;font-size:10px;grid-auto-flow:column;align-content:center}
 </style>
@@ -812,58 +813,58 @@ const TIER = ['I', 'II', 'III', 'IV', 'V'];
 const CLASSES = {
   DK: {
     name: 'Guerreiro', icon: 'sword', desc: 'Guerreiro blindado com espada enorme. Golpes giratórios devastam tudo ao redor.',
-    skill: 'Twisting Slash', skillIcon: 'sword', str: 30, agi: 20, vit: 25, ene: 10, range: 3.6, atkMul: 1, base: 'str',
+    skill: 'Giro Letal', skillIcon: 'sword', str: 30, agi: 20, vit: 25, ene: 10, range: 3.6, atkMul: 1, base: 'str',
     sk: { mp: 16, cd: 2.2, radius: 6.2, mult: 2.1, mode: 'self' },
     sk2: { name: 'Investida Sombria', type: 'dash', mp: 24, cd: 4.5, radius: 4.5, mult: 3.2, lvl: 15, mode: 'target', col: 0x7df3ff },
     sk3: { name: 'Ira do Dragão', type: 'aoeS', waves: 3, fury: 8, mp: 60, cd: 20, radius: 11, mult: 6.5, lvl: 50, mode: 'self', col: 0xff7a3a },
     pal: { main: 0x2b303b, trim: 0xc9d0da, accent: 0x5eead4, cloth: 0x15171e, hair: 0xdfe5ec, eye: 0x5eead4, skin: 0xf1c9ab },
-    weapons: ['Dragon Blade', 'Bone Blade', 'Knight Blade', 'Archangel Sword', 'Excalibur Divina'],
-    armors: ['Dragon Set', 'Black Dragon Set', 'Great Dragon Set', 'Dragon Knight Set'],
-    accs: ['Ring of Fire', 'Pendant of Lightning', 'Ring of Dragon', 'Sovereign Relic']
+    weapons: ['Lâmina do Dragão', 'Lâmina de Osso', 'Lâmina do Cavaleiro', 'Espada do Arcanjo', 'Excalibur Divina'],
+    armors: ['Conjunto do Dragão', 'Conjunto do Dragão Negro', 'Conjunto do Grande Dragão', 'Conjunto do Cavaleiro Dragão'],
+    accs: ['Anel do Fogo', 'Pingente do Relâmpago', 'Anel do Dragão', 'Relíquia Soberana']
   },
   DW: {
     name: 'Mago', icon: 'staff', desc: 'Mestre das artes arcanas. Convoca tempestades de espíritos à distância.',
-    skill: 'Evil Spirit', skillIcon: 'star', str: 15, agi: 20, vit: 20, ene: 35, range: 11, atkMul: 1.05, base: 'ene',
+    skill: 'Espírito Maligno', skillIcon: 'star', str: 15, agi: 20, vit: 20, ene: 35, range: 11, atkMul: 1.05, base: 'ene',
     sk: { mp: 20, cd: 1.8, radius: 4.6, mult: 2.4, mode: 'target' },
     sk2: { name: 'Nova Glacial', type: 'aoeS', waves: 1, mp: 26, cd: 5, radius: 8.5, mult: 3, lvl: 15, mode: 'self', col: 0x9bdcff },
     sk3: { name: 'Meteoro', type: 'aoeT', meteor: 1, mp: 70, cd: 20, radius: 7.5, mult: 7.5, lvl: 50, mode: 'target', col: 0xff7a3a },
     pal: { main: 0x3b2f92, trim: 0xf4c878, accent: 0x7dd3fc, cloth: 0x231a66, hair: 0xf1f5f9, eye: 0x7dd3fc, skin: 0xf3d0b8 },
-    weapons: ['Legendary Staff', 'Resurrection Staff', 'Grand Viper Staff', 'Archangel Staff'],
-    armors: ['Legendary Set', 'Dark Soul Set', 'Grand Soul Set', 'Venom Mist Set'],
-    accs: ['Ring of Wizardry', 'Pendant of Ice', 'Ring of Magic', 'Astral Relic']
+    weapons: ['Cajado Lendário', 'Cajado da Ressurreição', 'Grande Cajado da Víbora', 'Cajado do Arcanjo'],
+    armors: ['Conjunto Lendário', 'Conjunto da Alma Sombria', 'Conjunto da Grande Alma', 'Conjunto da Névoa Venenosa'],
+    accs: ['Anel da Feitiçaria', 'Pingente do Gelo', 'Anel da Magia', 'Relíquia Astral']
   },
   ELF: {
     name: 'Arqueira', icon: 'bow', desc: 'Atiradora ágil de mira mortal. Salvas de flechas em leque e muita velocidade.',
-    skill: 'Triple Shot', skillIcon: 'bow', str: 20, agi: 35, vit: 20, ene: 15, range: 10.5, atkMul: 0.95, base: 'agi',
+    skill: 'Disparo Triplo', skillIcon: 'bow', str: 20, agi: 35, vit: 20, ene: 15, range: 10.5, atkMul: 0.95, base: 'agi',
     sk: { mp: 18, cd: 1.8, radius: 5, mult: 2.2, mode: 'target' },
     sk2: { name: 'Chuva de Flechas', type: 'aoeT', mp: 26, cd: 5, radius: 6.5, mult: 3.2, lvl: 15, mode: 'target', col: 0x86efac },
     sk3: { name: 'Flecha Celestial', type: 'snipe', mp: 65, cd: 18, radius: 4, mult: 9, lvl: 50, mode: 'target', col: 0xfde68a },
     pal: { main: 0x6a4a2c, trim: 0xdcbb6c, accent: 0xa7f3d0, cloth: 0x2f5a35, hair: 0xf6d65a, eye: 0x86efac, skin: 0xf6d3b7 },
-    weapons: ['Silver Bow', 'Elven Bow', 'Divine Bow of Archangel', 'Sylph Wind Bow'],
-    armors: ['Guardian Set', 'Spirit Set', 'Divine Set', 'Sylphid Ray Set'],
-    accs: ['Ring of Wind', 'Pendant of Ability', 'Ring of Nature', 'Celestial Relic']
+    weapons: ['Arco de Prata', 'Arco Élfico', 'Arco Divino do Arcanjo', 'Arco do Vento da Sílfide'],
+    armors: ['Conjunto do Guardião', 'Conjunto do Espírito', 'Conjunto Divino', 'Conjunto Raio da Sílfide'],
+    accs: ['Anel do Vento', 'Pingente da Destreza', 'Anel da Natureza', 'Relíquia Celestial']
   },
   NINJA: {
     name: 'Ninja', icon: 'dagger', desc: 'Assassino das sombras. Duas adagas, cortes velozes e críticos letais.',
-    skill: 'Shadow Flurry', skillIcon: 'dagger', str: 22, agi: 38, vit: 18, ene: 12, range: 3.4, atkMul: 0.7, base: 'agi',
+    skill: 'Rajada Sombria', skillIcon: 'dagger', str: 22, agi: 38, vit: 18, ene: 12, range: 3.4, atkMul: 0.7, base: 'agi',
     sk: { mp: 16, cd: 1.6, radius: 5.2, mult: 2.0, mode: 'target' },
     sk2: { name: 'Bomba de Fumaça', type: 'aoeS', waves: 1, heal: 0.08, mp: 24, cd: 5, radius: 7, mult: 2.8, lvl: 15, mode: 'self', col: 0xb0a0d0 },
     sk3: { name: 'Dança da Morte', type: 'flurry', hits: 14, mp: 60, cd: 18, radius: 4.5, mult: 8, lvl: 50, mode: 'target', col: 0xff4d6d },
     pal: { main: 0x2a1a26, trim: 0xe11d48, accent: 0xfb7185, cloth: 0x15101b, hair: 0x0b0b10, eye: 0xff4d6d, skin: 0xefc4a5 },
-    weapons: ['Shadow Daggers', 'Crimson Twin Daggers', 'Phantom Twin Blades', 'Eclipse Dual Daggers'],
-    armors: ['Shadow Cloak Set', 'Nightblade Set', 'Phantom Shinobi Set', 'Eclipse Shadow Set'],
-    accs: ['Ring of Shadow', 'Pendant of Venom', 'Ring of Eclipse', 'Abyssal Relic']
+    weapons: ['Adagas Sombrias', 'Adagas Gêmeas Carmesim', 'Lâminas Gêmeas Fantasma', 'Adagas Duplas do Eclipse'],
+    armors: ['Conjunto Manto Sombrio', 'Conjunto Lâmina Noturna', 'Conjunto Shinobi Fantasma', 'Conjunto Sombra do Eclipse'],
+    accs: ['Anel da Sombra', 'Pingente do Veneno', 'Anel do Eclipse', 'Relíquia Abissal']
   },
   BARBARO: {
     name: 'Bárbaro', icon: 'axe', desc: 'Colosso das terras selvagens. Um machado de lenha esmagador e fúria sem fim.',
-    skill: 'Earthshaker Cleave', skillIcon: 'axe', str: 36, agi: 16, vit: 30, ene: 8, range: 3.9, atkMul: 1.3, base: 'str',
+    skill: 'Talho Abala-Terra', skillIcon: 'axe', str: 36, agi: 16, vit: 30, ene: 8, range: 3.9, atkMul: 1.3, base: 'str',
     sk: { mp: 18, cd: 2.4, radius: 7, mult: 2.4, mode: 'self' },
     sk2: { name: 'Grito de Guerra', type: 'aoeS', waves: 1, fury: 6, mp: 26, cd: 6, radius: 9, mult: 2.4, lvl: 15, mode: 'self', col: 0xfbbf24 },
     sk3: { name: 'Terremoto', type: 'aoeS', waves: 4, quake: 1, mp: 65, cd: 20, radius: 13, mult: 7, lvl: 50, mode: 'self', col: 0xd9a55a },
     pal: { main: 0x7a4a22, trim: 0xd9b66c, accent: 0xfbbf24, cloth: 0x4a2e18, hair: 0x5a3418, eye: 0xffc66b, skin: 0xe2b48f },
     weapons: ['Machado de Lenha', 'Machado de Lenhador', 'Machado Ancestral', 'Machado Titã'],
-    armors: ['Warlord Hide Set', 'Ironfang Set', 'Colossus Plate Set', 'Worldbreaker Set'],
-    accs: ['Ring of Rage', 'Pendant of Blood', 'Ring of Titan', 'Primal Relic']
+    armors: ['Conjunto Couro do Senhor da Guerra', 'Conjunto Presa de Ferro', 'Conjunto Placas do Colosso', 'Conjunto Quebra-Mundos'],
+    accs: ['Anel da Fúria', 'Pingente de Sangue', 'Anel do Titã', 'Relíquia Primal']
   }
 };
 CLASSES.DK.sk4 = { name: 'Lâmina do Abismo', type: 'aoeS', waves: 5, quake: 1, fury: 10, mp: 100, cd: 35, radius: 15, mult: 16, lvl: 100, mode: 'self', col: 0x8f7bff };
@@ -872,32 +873,32 @@ CLASSES.ELF.sk4 = { name: 'Julgamento Divino', type: 'snipe', mp: 100, cd: 32, r
 CLASSES.NINJA.sk4 = { name: 'Eclipse Carmesim', type: 'flurry', hits: 24, mp: 100, cd: 32, radius: 6, mult: 18, lvl: 100, mode: 'target', col: 0xff4d6d };
 CLASSES.BARBARO.sk4 = { name: 'Ira dos Titãs', type: 'aoeS', waves: 6, quake: 1, fury: 10, mp: 100, cd: 35, radius: 16, mult: 16, lvl: 100, mode: 'self', col: 0xfbbf24 };
 const CLASS_KEYS = ['DK', 'DW', 'ELF', 'NINJA', 'BARBARO'];
-const WINGSX = { DK: ['Asas de Dragão', 'Asas de Wyvern Negro', 'Asas do Grande Dragão', 'Asas do Cavaleiro Dragão'], DW: ['Asas Arcanas', 'Asas de Cristal', 'Asas do Astral', 'Asas do Arquimago'], ELF: ['Asas de Folha', 'Asas de Fada', 'Asas da Floresta', 'Asas Sylphid'], NINJA: ['Asas de Sombra', 'Asas Carmesim', 'Asas Fantasma', 'Asas do Eclipse'], BARBARO: ['Asas de Falcão', 'Asas de Águia', 'Asas do Trovão', 'Asas Primordiais'] };
-const WINGS = ['Angelic Wings', 'Seraph Angelic Wings', 'Archangel Wings', 'Sovereign Wings'];
+const WINGSX = { DK: ['Asas de Dragão', 'Asas de Serpe Alada Negra', 'Asas do Grande Dragão', 'Asas do Cavaleiro Dragão'], DW: ['Asas Arcanas', 'Asas de Cristal', 'Asas do Astral', 'Asas do Arquimago'], ELF: ['Asas de Folha', 'Asas de Fada', 'Asas da Floresta', 'Asas da Sílfide'], NINJA: ['Asas de Sombra', 'Asas Carmesim', 'Asas Fantasma', 'Asas do Eclipse'], BARBARO: ['Asas de Falcão', 'Asas de Águia', 'Asas do Trovão', 'Asas Primordiais'] };
+const WINGS = ['Asas Angelicais', 'Asas Angelicais do Serafim', 'Asas do Arcanjo', 'Asas Soberanas'];
 
 /* ---------- mapas ---------- */
 const MAPS = {
   city: { name: 'Cidade Real', safe: true, rec: 'Zona segura', mons: [] },
   lorencia: { name: 'Floresta da Perdição', rec: 'Lv. 1+', mons: [
-    { kind: 'spider', name: 'Spider', hp: 85, dmg: 8, xp: 40, zen: 220, color: 0x5a2d12, scale: 0.95 },
-    { kind: 'dragon', name: 'Budge Dragon', hp: 150, dmg: 14, xp: 70, zen: 380, color: 0xc2352f, scale: 0.9 },
-    { kind: 'skeleton', name: 'Skeleton Warrior', hp: 240, dmg: 22, xp: 115, zen: 620, color: 0xe3dccb, scale: 1.05 }] },
-  jungle: { name: 'Selva', rec: 'Lv. 30+', mons: [
-    { kind: 'spider', name: 'Venom Stalker', hp: 320, dmg: 28, xp: 165, zen: 820, color: 0x4f8a14, scale: 1.1 },
-    { kind: 'golem', name: 'Moss Ancient', hp: 560, dmg: 44, xp: 280, zen: 1380, color: 0x3f8a52, scale: 1.1 },
-    { kind: 'dragon', name: 'Emerald Wyvern', hp: 840, dmg: 62, xp: 420, zen: 2050, color: 0x10b981, scale: 1.1 }] },
+    { kind: 'spider', name: 'Aranha', hp: 85, dmg: 8, xp: 40, zen: 220, color: 0x5a2d12, scale: 0.95 },
+    { kind: 'dragon', name: 'Dragãozinho', hp: 150, dmg: 14, xp: 70, zen: 380, color: 0xc2352f, scale: 0.9 },
+    { kind: 'skeleton', name: 'Esqueleto Guerreiro', hp: 240, dmg: 22, xp: 115, zen: 620, color: 0xe3dccb, scale: 1.05 }] },
+  jungle: { name: 'Selva do Cogumelo', rec: 'Lv. 30+', mons: [
+    { kind: 'spider', name: 'Espreitador Venenoso', hp: 320, dmg: 28, xp: 165, zen: 820, color: 0x4f8a14, scale: 1.1 },
+    { kind: 'golem', name: 'Ancião de Musgo', hp: 560, dmg: 44, xp: 280, zen: 1380, color: 0x3f8a52, scale: 1.1 },
+    { kind: 'dragon', name: 'Serpe Alada Esmeralda', hp: 840, dmg: 62, xp: 420, zen: 2050, color: 0x10b981, scale: 1.1 }] },
   devias: { name: 'Pico Gelado', rec: 'Lv. 60+', mons: [
-    { kind: 'yeti', name: 'Ice Monster', hp: 420, dmg: 35, xp: 210, zen: 1100, color: 0x9bdcff, scale: 1.0 },
-    { kind: 'yeti', name: 'Elite Yeti', hp: 680, dmg: 52, xp: 340, zen: 1750, color: 0xeaf6ff, scale: 1.2 },
-    { kind: 'skeleton', name: 'Ice Queen Guard', hp: 920, dmg: 68, xp: 460, zen: 2300, color: 0x6fd0ff, scale: 1.15 }] },
-  volcano: { name: 'Vulcão', rec: 'Lv. 120+', mons: [
-    { kind: 'golem', name: 'Magma Golem', hp: 1450, dmg: 95, xp: 760, zen: 3600, color: 0x6a2410, scale: 1.2, lava: true },
-    { kind: 'dragon', name: 'Lava Drake', hp: 2100, dmg: 130, xp: 1100, zen: 5200, color: 0xe0561a, scale: 1.2 },
-    { kind: 'golem', name: 'Infernal Lord', hp: 2950, dmg: 175, xp: 1550, zen: 7400, color: 0x8a1a1a, scale: 1.35, lava: true }] },
-  atlantis: { name: 'Atlantis', rec: 'Lv. 200+', mons: [
-    { kind: 'kraken', name: 'Coral Kraken', hp: 3800, dmg: 220, xp: 2100, zen: 9500, color: 0x1ca89a, scale: 1.2 },
-    { kind: 'siren', name: 'Siren Warden', hp: 5100, dmg: 280, xp: 2850, zen: 12800, color: 0x2a8fe0, scale: 1.1 },
-    { kind: 'dragon', name: 'Abyssal Leviathan', hp: 6900, dmg: 350, xp: 3900, zen: 17500, color: 0x14b8d4, scale: 1.3 }] },
+    { kind: 'yeti', name: 'Monstro de Gelo', hp: 420, dmg: 35, xp: 210, zen: 1100, color: 0x9bdcff, scale: 1.0 },
+    { kind: 'yeti', name: 'Iéti de Elite', hp: 680, dmg: 52, xp: 340, zen: 1750, color: 0xeaf6ff, scale: 1.2 },
+    { kind: 'skeleton', name: 'Guarda da Rainha do Gelo', hp: 920, dmg: 68, xp: 460, zen: 2300, color: 0x6fd0ff, scale: 1.15 }] },
+  volcano: { name: 'Monte do Vulcão Leste', rec: 'Lv. 120+', mons: [
+    { kind: 'golem', name: 'Golem de Magma', hp: 1450, dmg: 95, xp: 760, zen: 3600, color: 0x6a2410, scale: 1.2, lava: true },
+    { kind: 'dragon', name: 'Draco de Lava', hp: 2100, dmg: 130, xp: 1100, zen: 5200, color: 0xe0561a, scale: 1.2 },
+    { kind: 'golem', name: 'Senhor Infernal', hp: 2950, dmg: 175, xp: 1550, zen: 7400, color: 0x8a1a1a, scale: 1.35, lava: true }] },
+  atlantis: { name: 'Reino Submerso', rec: 'Lv. 200+', mons: [
+    { kind: 'kraken', name: 'Kraken de Coral', hp: 3800, dmg: 220, xp: 2100, zen: 9500, color: 0x1ca89a, scale: 1.2 },
+    { kind: 'siren', name: 'Guardiã Sereia', hp: 5100, dmg: 280, xp: 2850, zen: 12800, color: 0x2a8fe0, scale: 1.1 },
+    { kind: 'dragon', name: 'Leviatã Abissal', hp: 6900, dmg: 350, xp: 3900, zen: 17500, color: 0x14b8d4, scale: 1.3 }] },
   queen_castle: { name: 'Castelo da Rainha', rec: 'Lv. 300+', mons: [
     { kind: 'skeleton', name: 'Guarda Real', hp: 4600, dmg: 250, xp: 2500, zen: 11000, color: 0xd98cf0, scale: 1.2 }] },
   acid_mount: { name: 'Monte do Ácido', rec: 'Lv. 350+', mons: [
@@ -909,16 +910,17 @@ const MAPS = {
     { kind: 'golem', name: 'Colosso de Pedra', hp: 10800, dmg: 500, xp: 6000, zen: 26000, color: 0x78746a, scale: 1.3 },
     { kind: 'ogre', name: 'Ogro das Ruínas', hp: 12800, dmg: 560, xp: 7200, zen: 31000, color: 0x8a7a52, scale: 1.3 }] },
   arena: { name: 'Arena', rec: 'Requer 1+ Reset', mons: [
-    { kind: 'golem', name: 'Hell Maine', hp: 9800, dmg: 460, xp: 5600, zen: 24000, color: 0x8a1f24, scale: 1.3, lava: true },
-    { kind: 'dragon', name: 'Phoenix of Darkness', hp: 14500, dmg: 620, xp: 8400, zen: 35000, color: 0xf59e0b, scale: 1.35 }] }
+    { kind: 'golem', name: 'Dominador do Inferno', hp: 9800, dmg: 460, xp: 5600, zen: 24000, color: 0x8a1f24, scale: 1.3, lava: true },
+    { kind: 'dragon', name: 'Fênix das Trevas', hp: 14500, dmg: 620, xp: 8400, zen: 35000, color: 0xf59e0b, scale: 1.35 }] }
 };
-MAPS.tower = { name: 'Torre Infinita', rec: 'Lv. 60+', mons: [] };
+['jungle', 'volcano', 'atlantis'].forEach(k => MAPS[k].mons.forEach(m => { m.hp = Math.round(m.hp * 1.4); m.dmg = Math.round(m.dmg * 1.4); m.xp = Math.round(m.xp * 1.3); m.zen = Math.round(m.zen * 1.3); }));
+MAPS.tower = { name: 'Torre dos Heróis', rec: 'Lv. 60+', mons: [] };
 const MAP_KEYS = ['city', 'lorencia', 'jungle', 'devias', 'volcano', 'atlantis', 'queen_castle', 'acid_mount', 'forgotten_ruins', 'arena', 'tower'];
 /* Soberanos: um chefe único por mapa, com padrões próprios e fase 2 */
 const WBOSS = {
   lorencia: { name: 'Rainha Aranha Venenosa', kind: 'spider', color: 0x3a1a5a, scale: 1.6, hpx: 14, pat: ['slam', 'summon', 'rain'] },
   jungle: { name: 'Ancião Colossal da Selva', kind: 'golem', color: 0x2f9a4a, scale: 1.7, hpx: 14, pat: ['slam', 'nova', 'rain'] },
-  devias: { name: 'Rei Yeti Glacial', kind: 'yeti', color: 0xcfeaff, scale: 1.8, hpx: 14, pat: ['charge', 'nova', 'summon'] },
+  devias: { name: 'Rei Iéti Glacial', kind: 'yeti', color: 0xcfeaff, scale: 1.8, hpx: 14, pat: ['charge', 'nova', 'summon'] },
   volcano: { name: 'Senhor da Lava Eterna', kind: 'golem', color: 0xb02a10, scale: 1.8, hpx: 14, lava: true, pat: ['nova', 'rain', 'charge'] },
   atlantis: { name: 'Kraken Abissal', kind: 'kraken', color: 0x0e8f9a, scale: 1.9, hpx: 14, pat: ['nova', 'rain', 'summon'] },
   queen_castle: { name: 'Rainha Sombria', kind: 'siren', color: 0xb23ad8, scale: 1.8, hpx: 14, pat: ['charge', 'rain', 'nova', 'summon'] },
@@ -1040,7 +1042,7 @@ const TAL = {
   NINJA: [['Lâminas Afiadas', 'ATK'], ['Véu das Sombras', 'DEF'], ['Golpe Fatal', 'CRIT'], ['Veneno Vital', 'VIDA'], ['Chi Sombrio', 'MANA'], ['Lâminas Relâmpago', 'VEL'], ['Passo Fantasma', 'MOV'], ['Mãos Leves', 'OURO'], ['Saber Sombrio', 'SABER'], ['Sorte do Ladino', 'SORTE'], ['Chi Vital', 'REGEN'], ['Assassino de Feras', 'CACA'], ['Corpo de Fumaça', 'RESIST'], ['Maestria Ninja', 'MAESTRIA']],
   BARBARO: [['Fúria Ancestral', 'ATK'], ['Pele de Pedra', 'DEF'], ['Machada Brutal', 'CRIT'], ['Sangue Quente', 'VIDA'], ['Grito de Guerra', 'MANA'], ['Fúria Veloz', 'VEL'], ['Corrida Selvagem', 'MOV'], ['Saque de Guerra', 'OURO'], ['Saber Ancestral', 'SABER'], ['Sorte do Caçador', 'SORTE'], ['Sangue Resistente', 'REGEN'], ['Carniceiro', 'CACA'], ['Pele de Ferro', 'RESIST'], ['Maestria Bárbara', 'MAESTRIA']]
 };
-const TAL_DESC = { ATK: '+5% de ataque por nível', DEF: '+6% de defesa e +4% de vida máxima', CRIT: '+1,5% de crítico e +4% de dano crítico', VIDA: '1,5% do dano causado vira vida', MANA: '-5% de custo de skill e +0,4 MP/s', VEL: '+2% de velocidade de ataque por nível', MOV: '+1,5% de velocidade de movimento por nível', OURO: '+3% de Gold dos monstros por nível', SABER: '+3% de XP ganho por nível', SORTE: '+3% de chance de drop de itens e pedras por nível', REGEN: '+0,1% da vida máxima por segundo por nível', CACA: '+1,5% de dano contra monstros por nível', RESIST: '-1% de dano sofrido por nível', MAESTRIA: '+0,5% de ATK, DEF e vida máxima por nível (até 100)' };
+const TAL_DESC = { ATK: '+5% de ataque por nível', DEF: '+6% de defesa e +4% de vida máxima', CRIT: '+1,5% de crítico e +4% de dano crítico', VIDA: '1,5% do dano causado vira vida', MANA: '-5% de custo de habilidade e +0,4 MP/s', VEL: '+2% de velocidade de ataque por nível', MOV: '+1,5% de velocidade de movimento por nível', OURO: '+3% de Gold dos monstros por nível', SABER: '+3% de XP ganho por nível', SORTE: '+3% de chance de drop de itens e pedras por nível', REGEN: '+0,1% da vida máxima por segundo por nível', CACA: '+1,5% de dano contra monstros por nível', RESIST: '-1% de dano sofrido por nível', MAESTRIA: '+0,5% de ATK, DEF e vida máxima por nível (até 100)' };
 function tpAvail() { const t = tl(); return Math.floor(p.level / 3) + p.resets * 133 - TKEYS.reduce((a, k) => a + (t[k] || 0), 0); }
 
 const QPOOL = [
@@ -1087,7 +1089,7 @@ const RAR = [
 const GSLOT = { weapon: 'Arma', armor: 'Armadura', acc: 'Amuleto', cape: 'Capa', helm: 'Capacete', gloves: 'Luvas', boots: 'Botas', shield: 'Escudo' };
 const BAG_SLOTS = ['helm', 'armor', 'gloves', 'boots', 'weapon', 'shield', 'acc', 'cape'];
 /* pedras: encaixam em todos os equipamentos (arma, armadura, escudo, elmo, luvas, botas, amuleto e capa) */
-const GEM = { bless: { n: 'Quebrada', c: '#ff8ad8' }, soul: { n: 'Ametista', c: '#b07aff' }, chaos: { n: 'Rubi', c: '#ff6b6b' }, phil: { n: 'Filosofal', c: '#ffb347' }, immo: { n: 'Imortalidade', c: '#67e8f9' }, lisa: { n: 'Lisa', c: '#d6dde8' }, ancFrag: { n: 'Fragmento', c: '#ff2a3a' } };
+const GEM = { bless: { n: 'Quebrada', c: '#ff8ad8' }, soul: { n: 'Ametista', c: '#b07aff' }, chaos: { n: 'Rubi', c: '#ff6b6b' }, phil: { n: 'Filosofal', c: '#ffb347' }, immo: { n: 'Imortalidade', c: '#67e8f9' }, lisa: { n: 'Lisa', c: '#d6dde8' }, ancFrag: { n: 'Ancestral', c: '#ff2a3a' } };
 const GEM_FULL = { bless: 'Ametista Quebrada', soul: 'Ametista', chaos: 'Rubi', phil: 'Pedra Filosofal', immo: 'Pedra da Imortalidade', lisa: 'Pedra Lisa', ancFrag: 'Fragmento Ancestral' };
 /* mob = dano extra contra monstros, mr = redução de dano sofrido, cm = dano crítico, rf = reflexo de dano, str/agi/ene = atributos fixos */
 const GEM_FX = {
@@ -1207,10 +1209,10 @@ function potPrice(k) { return Math.round((k === 'hp' ? 150 : 120) * (1 + p.level
 function genItem(tier, mode) {
   const r = Math.random(); let ra;
   if (mode === 'anc') ra = 5;
-  else if (mode === 'inv_anc') ra = r < 0.12 ? 5 : r < 0.45 ? 4 : r < 0.8 ? 3 : 2;
-  else if (mode === 'wb') ra = r < 0.02 ? 5 : r < 0.12 ? 4 : r < 0.5 ? 3 : 2;
-  else if (mode === 'boss') ra = r < 0.002 ? 5 : r < 0.017 ? 4 : r < 0.09 ? 3 : r < 0.4 ? 2 : r < 0.85 ? 1 : 0;
-  else ra = r < 0.0004 ? 5 : r < 0.0034 ? 4 : r < 0.028 ? 3 : r < 0.12 ? 2 : r < 0.42 ? 1 : 0;
+  else if (mode === 'inv_anc') ra = r < 0.07 ? 5 : r < 0.40 ? 4 : r < 0.8 ? 3 : 2;
+  else if (mode === 'wb') ra = r < 0.01 ? 5 : r < 0.11 ? 4 : r < 0.5 ? 3 : 2;
+  else if (mode === 'boss') ra = r < 0.001 ? 5 : r < 0.016 ? 4 : r < 0.09 ? 3 : r < 0.4 ? 2 : r < 0.85 ? 1 : 0;
+  else ra = r < 0.0002 ? 5 : r < 0.0032 ? 4 : r < 0.028 ? 3 : r < 0.12 ? 2 : r < 0.42 ? 1 : 0;
   const slot = BAG_SLOTS[Math.floor(Math.random() * BAG_SLOTS.length)];
   const k = RAR[ra].m * (1 + tier * 0.35), v = () => 0.85 + Math.random() * 0.3;
   const it = { id: Date.now().toString(36) + Math.floor(Math.random() * 1e5).toString(36), slot, rar: ra, t: tier, name: '' };
@@ -1276,7 +1278,7 @@ function salvageItem(i) {
   const w = SALV_W[r] || SALV_W[0], ks = Object.keys(w), tot = ks.reduce((a, k) => a + w[k], 0);
   const n = [1, 1 + (Math.random() < 0.5 ? 1 : 0), 2, 2 + (Math.random() < 0.5 ? 1 : 0), 3, 4][r] || 1;
   for (let q = 0; q < n; q++) { let x = Math.random() * tot, g = ks[0]; for (const k of ks) { x -= w[k]; if (x < 0) { g = k; break; } } add(g, 1); }
-  if (r >= 4) add('ancFrag', 1);
+  if (r >= 5 || (r === 4 && Math.random() < 0.25)) add('ancFrag', 1);
   p.inv.splice(i, 1); sfx.gem(); if (r >= 4) levelUpFx(r >= 5 ? 0xff4a1a : 0xff5ea8); saveGame(); updateHud();
   say('Desmanchado: ' + Object.keys(got).map(k => '+' + got[k] + ' ' + (GEM_FULL[k] || k)).join(', ') + '.');
 }
@@ -2620,7 +2622,7 @@ function buildGoldenDragon(def) {
 }
 
 function buildMonster(def, boss) {
-  if (def.name === 'Golden Dragon') return buildGoldenDragon(def);
+  if (def.name === 'Dragão Dourado') return buildGoldenDragon(def);
   const root = new THREE.Group(), R = { legs: [], parts: {} };
   const c = def.color, base = M(c, { r: 0.58, m: 0.12 }), dark = M(new THREE.Color(c).multiplyScalar(0.55).getHex(), { r: 0.7 }),
     light = M(new THREE.Color(c).lerp(new THREE.Color(0xffffff), 0.35).getHex(), { r: 0.5 }),
@@ -2678,8 +2680,8 @@ function buildMonster(def, boss) {
     const sword = grp(R.armR.userData.el, 0, -0.38, 0.0);
     box(sword, M(0xb9c0cc, { r: 0.3, m: 0.9 }), 0.07, 0.8, 0.02, 0, 0.35, 0); box(sword, M(0x6b4a2a), 0.22, 0.05, 0.06, 0, -0.04, 0); sword.rotation.x = -PI / 2;
     const shield = mesh(R.armL.userData.el, CYL(0.24, 0.24, 0.05, 6), M(def.lava ? 0x5a1a1a : 0x6b4a2a, { r: 0.6 }), -0.12, -0.3, 0.08); shield.rotation.set(0, 0, PI / 2); shield.rotation.y = PI / 2;
-    if (def.name.includes('Ice') || def.name.includes('Guarda')) { mesh(body, CON(0.07, 0.3, 5), M(0xeaf8ff, { e: 0x9bdcff, ei: 0.8 }), 0.28, 1.62, 0.02); }
-    if (def.name.includes('Ice') || def.name.includes('Guarda')) { R.armL.visible = true; }
+    if (def.name.includes('Gelo') || def.name.includes('Guarda')) { mesh(body, CON(0.07, 0.3, 5), M(0xeaf8ff, { e: 0x9bdcff, ei: 0.8 }), 0.28, 1.62, 0.02); }
+    if (def.name.includes('Gelo') || def.name.includes('Guarda')) { R.armL.visible = true; }
     mesh(R.head, CON(0.07, 0.3, 5), M(0xcfd3dc, { m: 0.8 }), 0, 0.3, 0);
     body.userData.skel = true;
   } else if (kind === 'golem') {
@@ -3185,7 +3187,7 @@ function killMonster(m) {
     shake(0.8, 0.6);
   }
   if (S.target === m) { S.target = null; $('#target').hidden = true; }
-  if (S.invasion && !S.monsters.some(q => !q.dying && q !== m)) { const was = S.invasion; S.invasion = false; toast(was === 'shadow' ? 'Invasão Ancestral derrotada!' : 'Invasão derrotada!', was === 'shadow' ? '#e8d5a3' : '#ffe08a'); if (was === 'shadow') { dropItem(m.x, m.z + 1.5, 'item', 1, genItem(mapTierIdx(), Math.random() < 0.35 ? 'anc' : 'inv_anc')); dropItem(m.x + 1, m.z, 'immo', 1); dropItem(m.x - 1, m.z, 'phil', 2); } }
+  if (S.invasion && !S.monsters.some(q => !q.dying && q !== m)) { const was = S.invasion; S.invasion = false; toast(was === 'shadow' ? 'Invasão Ancestral derrotada!' : 'Invasão derrotada!', was === 'shadow' ? '#e8d5a3' : '#ffe08a'); if (was === 'shadow') { dropItem(m.x, m.z + 1.5, 'item', 1, genItem(mapTierIdx(), Math.random() < 0.20 ? 'anc' : 'inv_anc')); dropItem(m.x + 1, m.z, 'immo', 1); dropItem(m.x - 1, m.z, 'phil', 2); } }
   if (S.mapKey === 'tower') towerKill(m);
   if (m.def.wb && Math.random() < 0.3) petGive();
 }
@@ -3407,7 +3409,7 @@ function goldenInvasion() {
   if (S.mapKey === 'city') { toast('Saia da Cidade Real para invocar', '#ffe08a'); return; }
   if (S.invasion) return;
   S.invasion = 'gold'; sfx.horn(); clearMonsters(); shake(0.5, 0.6);
-  for (let i = 0; i < 4; i++) spawnMonster({ kind: 'dragon', name: 'Golden Dragon', hp: 2600 + p.resets * 1800, dmg: 110 + p.resets * 50, xp: 1800, zen: 9500, color: 0xfbbf24, scale: 1.55, isBoss: true }, { near: true });
+  for (let i = 0; i < 4; i++) spawnMonster({ kind: 'dragon', name: 'Dragão Dourado', hp: 2600 + p.resets * 1800, dmg: 110 + p.resets * 50, xp: 1800, zen: 9500, color: 0xfbbf24, scale: 1.55, isBoss: true }, { near: true });
   toast('INVASÃO DOURADA!', '#ffe08a');
 }
 function shadowInvasion(free) {
@@ -3419,7 +3421,7 @@ function shadowInvasion(free) {
   }
   S.invasion = 'shadow'; sfx.horn(); clearMonsters(); shake(0.65, 0.7);
   for (let i = 0; i < 3; i++) spawnMonster({ kind: 'golem', name: 'Guardião das Sombras', hp: 4200 + p.resets * 2600, dmg: 150 + p.resets * 70, xp: 2800, zen: 14000, color: 0x4a1f6e, scale: 1.65, isBoss: true }, { near: true });
-  spawnMonster({ kind: 'dragon', name: 'Wyrm Ancestral', hp: 9000 + p.resets * 4500, dmg: 200 + p.resets * 90, xp: 6000, zen: 28000, color: 0xe8d5a3, scale: 1.9, isBoss: true, wb: true }, { near: true });
+  spawnMonster({ kind: 'dragon', name: 'Serpe Ancestral', hp: 9000 + p.resets * 4500, dmg: 200 + p.resets * 90, xp: 6000, zen: 28000, color: 0xe8d5a3, scale: 1.9, isBoss: true, wb: true }, { near: true });
   toast('INVASÃO ANCESTRAL!', '#ff4a1a');
   saveGame(); updateHud();
 }
@@ -3573,7 +3575,7 @@ function updateMonsters(dt) {
     clampArena(m, ARENA_R - 1.5);
     m.obj.position.x = m.x; m.obj.position.z = m.z; if (!['kraken', 'siren'].includes(m.def.kind)) m.obj.position.y = 0;
     animateMonster(m, S.T, dt);
-    if (m.def.name === 'Golden Dragon' && Math.random() < 0.3) emit(m.x + (Math.random() - 0.5) * 4, 0.8 + Math.random() * 4, m.z + (Math.random() - 0.5) * 4, 0xffd24a, 1, 0.5, 0.9, -0.6, 0.6);
+    if (m.def.name === 'Dragão Dourado' && Math.random() < 0.3) emit(m.x + (Math.random() - 0.5) * 4, 0.8 + Math.random() * 4, m.z + (Math.random() - 0.5) * 4, 0xffd24a, 1, 0.5, 0.9, -0.6, 0.6);
     m.flash = Math.max(0, m.flash - dt);
   }
 }
@@ -3750,7 +3752,7 @@ const NPC_LINES = {
   eld: ['No meu tempo, os dragões eram bem maiores...', 'Respeite os Ancestrais, jovem herói.', 'Ah, a juventude... boa sorte lá fora!', 'Já vi muitos heróis passarem por aqui.'],
   cust: ['Quanto custa essa poção?', 'Hmm... será que compro mais uma?', 'Os preços aqui são justos!'],
   royal: ['A cidade está segura enquanto eu estiver aqui.', 'Nenhum monstro passa por mim!', 'Circulando, cidadão. Tudo em ordem.', 'Boa caçada, herói!'],
-  ally: ['Pode contar comigo!', 'Estou de olho nos arredores.', 'Tudo tranquilo por aqui...', 'Sigo você, herói!'],
+  ally: ['Pode contar comigo!', 'Estou de olho nos arredores.', 'Tudo tranquilo por aqui...', 'Boa caçada, herói!'],
   engage: ['Deixa comigo!', 'Cuidado, aventureiro!', 'Eu seguro este!', 'Monstro à vista!']
 };
 const CITY_VENDORS = [
@@ -3930,20 +3932,27 @@ function guardHit(m, dmg) {
 function updateGuard(dt) {
   const g = guardAlly; if (!g || S.mapKey === 'city') return;
   const T = S.T; g.moving = false; g.atkT -= dt; g.atkAnim = Math.max(0, g.atkAnim - dt); g.talkT = Math.max(0, g.talkT - dt);
-  let tgt = null, best = 1e9;
-  for (const m of S.monsters) { if (m.dying) continue; if (Math.hypot(m.x - p.x, m.z - p.z) > 16) continue; const d = Math.hypot(m.x - g.x, m.z - g.z); if (d < best) { best = d; tgt = m; } }
-  const pd = Math.hypot(p.x - g.x, p.z - g.z);
-  if (pd > 34) { g.x = p.x + 2; g.z = p.z + 2; emit(g.x, 0.5, g.z, 0x7dffb4, 12, 3, 0.6); }
-  let gx, gz, stop;
-  if (tgt) { gx = tgt.x; gz = tgt.z; stop = tgt.r + 1.2; }
-  else { const fa = p.angle + PI * 0.8; gx = p.x + Math.sin(fa) * 2.6; gz = p.z + Math.cos(fa) * 2.6; stop = 0.5; }
-  const dx = gx - g.x, dz = gz - g.z, d = Math.hypot(dx, dz);
-  if (d > stop) { const sp = pd > 10 ? 9 : 5.2; g.speed = sp; g.x += dx / d * sp * dt; g.z += dz / d * sp * dt; g.moving = true; g.obj.rotation.y += angDiff(g.obj.rotation.y, Math.atan2(dx, dz)) * Math.min(1, 10 * dt); }
-  else if (tgt) { g.obj.rotation.y += angDiff(g.obj.rotation.y, Math.atan2(dx, dz)) * Math.min(1, 12 * dt); }
-  else { g.obj.rotation.y += angDiff(g.obj.rotation.y, p.angle) * Math.min(1, 4 * dt); }
+  if (!g.home) { g.home = { x: g.x, z: g.z }; g.waitT = 1 + Math.random() * 3; g.tx = g.x; g.tz = g.z; }
+  // enfeite: anda sozinho perto de onde apareceu e só reage a monstros que chegam bem perto
+  let tgt = null, best = 5.5;
+  for (const m of S.monsters) { if (m.dying) continue; const d0 = Math.hypot(m.x - g.x, m.z - g.z); if (d0 < best) { best = d0; tgt = m; } }
+  let gx = null, gz = 0, stop = 0.4, sp = 1.6;
+  if (tgt) { gx = tgt.x; gz = tgt.z; stop = tgt.r + 1.2; sp = 3.2; }
+  else if (g.waitT > 0) g.waitT -= dt;
+  else if (Math.hypot(g.tx - g.x, g.tz - g.z) < 0.4) {
+    g.waitT = 3 + Math.random() * 7; const a = Math.random() * TAU, r = 3 + Math.random() * 9;
+    g.tx = g.home.x + Math.cos(a) * r; g.tz = g.home.z + Math.sin(a) * r;
+    const q = { x: g.tx, z: g.tz }; clampArena(q, ARENA_R - 4); g.tx = q.x; g.tz = q.z;
+  } else { gx = g.tx; gz = g.tz; }
+  let d = 0;
+  if (gx !== null) {
+    const dx = gx - g.x, dz = gz - g.z; d = Math.hypot(dx, dz);
+    if (d > stop) { g.speed = sp; g.x += dx / d * sp * dt; g.z += dz / d * sp * dt; g.moving = true; g.obj.rotation.y += angDiff(g.obj.rotation.y, Math.atan2(dx, dz)) * Math.min(1, 8 * dt); }
+    else if (tgt) { g.obj.rotation.y += angDiff(g.obj.rotation.y, Math.atan2(dx, dz)) * Math.min(1, 12 * dt); }
+  }
   if (tgt && d <= stop + 0.5 && g.atkT <= 0) {
-    g.atkT = 1.3; g.atkAnim = 0.35;
-    guardHit(tgt, Math.max(3, Math.round(atkPower() * 0.035 + p.level * 0.4)));
+    g.atkT = 2.4; g.atkAnim = 0.35;
+    guardHit(tgt, Math.max(1, Math.round(atkPower() * 0.008 + p.level * 0.1)));
     if (!g.bub && Math.random() < 0.35 && (g.engT || 0) <= 0) { g.engT = 10; npcSay(g, NPC_LINES.engage[Math.floor(Math.random() * NPC_LINES.engage.length)], 2.2); }
   }
   g.engT = Math.max(0, (g.engT || 0) - dt);
@@ -3974,7 +3983,7 @@ function layoutApp() {
   else if (S.orient === 'land' && bw / bh < 1.7) { w = bw; h = Math.round(bw / 1.78); }
   a.style.width = w + 'px'; a.style.height = h + 'px';
   S.land = w > h * 1.1; a.classList.toggle('land', S.land);
-  S.dist = S.land ? 21 : 25; S.pitch = S.land ? 0.72 : 0.86;
+  S.dist = S.land ? 21 : 25; S.pitch0 = S.land ? 0.72 : 0.86; if (!S.pitchUser) S.pitch = S.pitch0;
 }
 function setOrient(v) { S.orient = v; try { localStorage.setItem('drk_orient', v); } catch (e) {} resize(); }
 /* ---------- câmera ---------- */
@@ -4039,7 +4048,7 @@ function renderMenu() {
     b.onclick = () => { S.selClass = k; S.selHero = null; showMenuHero(); renderMenu(); tone(400, 'triangle', 0.08, 0.04, 600); };
     row.appendChild(b);
   });
-  $('#pv-name').textContent = c.name; $('#pv-skill').textContent = 'Skill: ' + c.skill; $('#pv-desc').textContent = c.desc;
+  $('#pv-name').textContent = c.name; $('#pv-skill').textContent = 'Habilidade: ' + c.skill; $('#pv-desc').textContent = c.desc;
   const CCOL = { DK: ['#ff6a3d', 0xff6a3d], DW: ['#9a86ff', 0x9a86ff], ELF: ['#7be8a0', 0x7be8a0], NINJA: ['#ff3b66', 0xff3b66], BARBARO: ['#ffc93c', 0xffc93c] };
   const cc = CCOL[cls] || CCOL.DK; $('#menu').style.setProperty('--cc', cc[0]);
   row.querySelectorAll('.cls').forEach((b, i) => b.style.setProperty('--tc', (CCOL[CLASS_KEYS[i]] || CCOL.DK)[0]));
@@ -4068,7 +4077,7 @@ function continueGame(id) { p.phil = p.immo = p.lisa = 0; p.ancFrag = 0; p.pets 
   p.kills = p.kills || 0; p.bossKills = p.bossKills || 0; p.deaths = p.deaths || 0; p.maxCombo = p.maxCombo || 0; p.totalZen = p.totalZen || 0;
   recalc(); p.hp = p.maxHp; p.mp = p.maxMp; enterGame();
 }
-function enterGame() { try { if (!localStorage.getItem('drk_tut')) { localStorage.setItem('drk_tut', '1'); S.tut = ['Use o joystick para mover o herói', 'Toque no ataque, use a skill e a esquiva', 'Refine equipamentos na Forja com as joias', 'O Soberano aparece em vermelho no minimapa']; S.tutT = 3; } } catch (e) {}
+function enterGame() { try { if (!localStorage.getItem('drk_tut')) { localStorage.setItem('drk_tut', '1'); S.tut = ['Use o joystick para mover o herói', 'Toque no ataque, use a habilidade e a esquiva', 'Refine equipamentos na Forja com as joias', 'O Soberano aparece em vermelho no minimapa']; S.tutT = 3; } } catch (e) {}
   S.mode = 'play'; if (menuHero) { scene.remove(menuHero); menuHero = null; }
   $('#menu').hidden = true; $('#hud').hidden = false;
   rebuildHero(); changeMap('city'); updateHud(true); closeSheet(); saveGame();
@@ -4189,7 +4198,7 @@ function renderSheet() {
     h += `<button class="btn" data-act="openq" type="button">Missões do dia</button>`;
     h += `<button class="btn" data-act="menu" type="button">Trocar de personagem</button>`;
   } else if (k === 'forge') {
-    h += `<div class="gems"><div class="gem" style="color:#ff8ad8">${ic('gem', 22)}Quebrada<b class="num">${p.bless}</b></div><div class="gem" style="color:#b07aff">${ic('gem', 22)}Ametista<b class="num">${p.soul}</b></div><div class="gem" style="color:#ff6b6b">${ic('gem', 22)}Rubi<b class="num">${p.chaos}</b></div><div class="gem" style="color:#ffb347">${ic('gem', 22)}Filosofal<b class="num">${p.phil || 0}</b></div><div class="gem" style="color:#67e8f9">${ic('gem', 22)}Imortalid.<b class="num">${p.immo || 0}</b></div><div class="gem" style="color:#d6dde8">${ic('gem', 22)}Lisa<b class="num">${p.lisa || 0}</b></div><div class="gem" style="color:#ff2a3a">${ic('gem', 22)}Fragmento<b class="num">${p.ancFrag || 0}</b></div></div>`;
+    h += `<div class="gems"><div class="gem" style="color:#ff8ad8">${ic('gem', 22)}Quebrada<b class="num">${p.bless}</b></div><div class="gem" style="color:#b07aff">${ic('gem', 22)}Ametista<b class="num">${p.soul}</b></div><div class="gem" style="color:#ff6b6b">${ic('gem', 22)}Rubi<b class="num">${p.chaos}</b></div><div class="gem" style="color:#ffb347">${ic('gem', 22)}Filosofal<b class="num">${p.phil || 0}</b></div><div class="gem" style="color:#67e8f9">${ic('gem', 22)}Imortalid.<b class="num">${p.immo || 0}</b></div><div class="gem" style="color:#d6dde8">${ic('gem', 22)}Lisa<b class="num">${p.lisa || 0}</b></div><div class="gem anc-gem" style="color:#ff2a3a">${ic('gem', 22)}Ancestral<b class="num">${p.ancFrag || 0}</b></div></div>`;
     const slot = (key, name, icon, lv, tier, extra) => `<div class="row fg${lv >= 18 ? ' max18' : ''}"><div class="ico" style="color:${['#9aa4b4', '#5eead4', '#c084fc', '#ffc24a', '#ff4d8d'][tier]}">${ic2(icon, 24)}</div><div class="grow"><h3>${name} ${lvTag(lv)}</h3><p>Tier ${TIER[tier]} · ${extra}</p>${pips(lv)}</div><div class="acts"><button class="btn sm" data-act="up" data-k="${key}">Refinar</button><button class="btn sm cy" data-act="tier" data-k="${key}" ${tier >= 4 ? 'disabled' : ''}>Tier</button></div></div>`;
     h += slot('weapon', GWORD.weapon[p.classKey], c.icon, p.weaponLevel, p.weaponTier, `${p.classKey === 'DK' ? 'Escudo vinculado · ' : ''}ATK +${Math.round((b.atk > 0 ? (1 + p.weaponLevel * 0.10 + p.weaponTier * 0.35) - 1 : 0) * 100)}%`);
     h += slot('armor', 'Armadura', 'shield', p.armorLevel, p.armorTier, `DEF +${Math.round((p.armorLevel * 0.09 + p.armorTier * 0.3) * 100)}%`);
@@ -4307,8 +4316,8 @@ function renderSheet() {
     });
     h += `<button class="btn sm" data-act="autosell" type="button">Venda automática: ${['Desligada', 'Comuns', 'Comuns e raros', 'Até épicos'][p.autoSell || 0]}</button>`;
   } else if (k === 'stones') {
-    h += `<div class="gems"><div class="gem" style="color:#ff8ad8">${ic('gem', 22)}Quebrada<b class="num">${p.bless}</b></div><div class="gem" style="color:#b07aff">${ic('gem', 22)}Ametista<b class="num">${p.soul}</b></div><div class="gem" style="color:#ff6b6b">${ic('gem', 22)}Rubi<b class="num">${p.chaos}</b></div><div class="gem" style="color:#d6dde8">${ic('gem', 22)}Lisa<b class="num">${p.lisa || 0}</b></div><div class="gem" style="color:#ffb347">${ic('gem', 22)}Filosofal<b class="num">${p.phil || 0}</b></div><div class="gem" style="color:#67e8f9">${ic('gem', 22)}Imortalid.<b class="num">${p.immo || 0}</b></div><div class="gem" style="color:#ff2a3a">${ic('gem', 22)}Fragmento<b class="num">${p.ancFrag || 0}</b></div></div>`;
-    h += `<div class="note"><b>Trocas de end-game.</b> Converta pedras sobrando, funda especiais e invoque a Invasão Ancestral. Fragmentos Ancestrais: <b class="num">${p.ancFrag || 0}</b>/3. Eles também encaixam em equipamentos (3 atributos e brilho vermelho) e saem ao desmanchar itens Míticos e Ancestrais.</div>`;
+    h += `<div class="gems"><div class="gem" style="color:#ff8ad8">${ic('gem', 22)}Quebrada<b class="num">${p.bless}</b></div><div class="gem" style="color:#b07aff">${ic('gem', 22)}Ametista<b class="num">${p.soul}</b></div><div class="gem" style="color:#ff6b6b">${ic('gem', 22)}Rubi<b class="num">${p.chaos}</b></div><div class="gem" style="color:#d6dde8">${ic('gem', 22)}Lisa<b class="num">${p.lisa || 0}</b></div><div class="gem" style="color:#ffb347">${ic('gem', 22)}Filosofal<b class="num">${p.phil || 0}</b></div><div class="gem" style="color:#67e8f9">${ic('gem', 22)}Imortalid.<b class="num">${p.immo || 0}</b></div><div class="gem anc-gem" style="color:#ff2a3a">${ic('gem', 22)}Ancestral<b class="num">${p.ancFrag || 0}</b></div></div>`;
+    h += `<div class="note"><b>Trocas de end-game.</b> Converta pedras sobrando, funda especiais e invoque a Invasão Ancestral. Fragmentos Ancestrais: <b class="num">${p.ancFrag || 0}</b>/5. Eles também encaixam em equipamentos (3 atributos e brilho vermelho) e saem ao desmanchar itens Ancestrais (sempre) e Míticos (25% de chance).</div>`;
     const trades = [
       ['t_bs', '5 Quebradas → 1 Ametista', 'bless', 5, 'soul', 1],
       ['t_sc', '5 Ametistas → 1 Rubi', 'soul', 5, 'chaos', 1],
@@ -4321,8 +4330,8 @@ function renderSheet() {
       const ok = (p[tr[2]] || 0) >= tr[3];
       h += `<div class="row"><div class="ico" style="color:var(--gold)">${ic('gem', 22)}</div><div class="grow"><h3>${tr[1]}</h3><p>Conversão direta de pedras.</p></div><button class="btn sm" data-act="stone" data-i="${tr[0]}" ${ok ? '' : 'disabled'}>Trocar</button></div>`;
     });
-    h += `<div class="row"><div class="ico" style="color:#ff4a1a">${ic('star', 22)}</div><div class="grow"><h3>Ritual Ancestral</h3><p>Consome 150 Imortalidade + 200 Filosofal + 175 Rubi + 50.000 Gold → 1 Fragmento Ancestral. Com 3 fragmentos, forja um item Ancestral garantido.</p></div><button class="btn sm cy" data-act="stone" data-i="ritual" ${(p.immo||0)>=150&&(p.phil||0)>=200&&(p.chaos||0)>=175&&p.zen>=50000?'':'disabled'}>Ritual</button></div>`;
-    h += `<div class="row"><div class="ico" style="color:#ff4a1a">${ic('anvil', 22)}</div><div class="grow"><h3>Forjar item Ancestral</h3><p>Gasta 3 Fragmentos Ancestrais e cria um equipamento Ancestral com passiva exclusiva.</p></div><button class="btn sm primary" data-act="stone" data-i="forge_anc" ${(p.ancFrag||0)>=3?'':'disabled'}>Forjar</button></div>`;
+    h += `<div class="row"><div class="ico" style="color:#ff4a1a">${ic('star', 22)}</div><div class="grow"><h3>Ritual Ancestral</h3><p>Consome 150 Imortalidade + 200 Filosofal + 175 Rubi + 50.000 Gold → 1 Fragmento Ancestral. Com 5 fragmentos, forja um item Ancestral garantido.</p></div><button class="btn sm cy" data-act="stone" data-i="ritual" ${(p.immo||0)>=150&&(p.phil||0)>=200&&(p.chaos||0)>=175&&p.zen>=50000?'':'disabled'}>Ritual</button></div>`;
+    h += `<div class="row"><div class="ico" style="color:#ff4a1a">${ic('anvil', 22)}</div><div class="grow"><h3>Forjar item Ancestral</h3><p>Gasta 5 Fragmentos Ancestrais e cria um equipamento Ancestral com passiva exclusiva.</p></div><button class="btn sm primary" data-act="stone" data-i="forge_anc" ${(p.ancFrag||0)>=5?'':'disabled'}>Forjar</button></div>`;
     h += `<div class="row"><div class="ico" style="color:#c084fc">${ic('skull', 22)}</div><div class="grow"><h3>Invasão Ancestral</h3><p>Invoca Guardiões das Sombras e um Wyrm Ancestral. Custa 50 Imortalidade ou 50 Filosofais. Chance real de item Ancestral. Também pode acontecer sozinha enquanto você farma.</p></div><button class="btn sm ember" data-act="stone" data-i="inv_anc" ${(p.immo||0)>=50||(p.phil||0)>=50?'':'disabled'}>Invocar</button></div>`;
     h += `<div class="row"><div class="ico" style="color:#ff8ad8">${ic('flame', 22)}</div><div class="grow"><h3>Queimar excesso</h3><p>Transforma 20 Ametistas Quebradas em 8.000 Gold + pequeno bônus de XP (se abaixo do 400).</p></div><button class="btn sm" data-act="stone" data-i="burn" ${(p.bless||0)>=20?'':'disabled'}>Queimar</button></div>`;
   } else if (k === 'maps') {
@@ -4451,11 +4460,11 @@ function sheetClick(e) {
     else if (i === 'ritual') {
       if (!need('immo', 150) || !need('phil', 200) || !need('chaos', 175) || p.zen < 50000) return say('Faltam materiais ou Gold.');
       take('immo', 150); take('phil', 200); take('chaos', 175); p.zen -= 50000; p.ancFrag = (p.ancFrag || 0) + 1;
-      levelUpFx(0xff4a1a); sfx.gem(); say('Ritual concluído! Fragmentos: ' + p.ancFrag + '/3.');
+      levelUpFx(0xff4a1a); sfx.gem(); say('Ritual concluído! Fragmentos: ' + p.ancFrag + '/5.');
     } else if (i === 'forge_anc') {
-      if ((p.ancFrag || 0) < 3) return say('Precisa de 3 Fragmentos Ancestrais.');
+      if ((p.ancFrag || 0) < 5) return say('Precisa de 5 Fragmentos Ancestrais.');
       if (p.inv.length >= MAX_INV) return say('Inventário cheio.');
-      p.ancFrag -= 3; const it = genItem(mapTierIdx(), 'anc'); p.inv.push(it); levelUpFx(0xff4a1a); levelUpFx(0xffd23a); sfx.gem();
+      p.ancFrag -= 5; const it = genItem(mapTierIdx(), 'anc'); p.inv.push(it); levelUpFx(0xff4a1a); levelUpFx(0xffd23a); sfx.gem();
       toast('🔥 Item Ancestral forjado! 🔥', '#ff4a1a'); say('Forjado: ' + it.name + (ANC_PASSIVES[it.ps] ? ' — ' + ANC_PASSIVES[it.ps].n : ''));
     } else if (i === 'inv_anc') { closeSheet(); shadowInvasion(); return; }
     else if (i === 'burn' && need('bless', 20)) { take('bless', 20); p.zen += 8000; if (p.level < 400) gainXp(Math.round(p.xpNext * 0.05)); say('Queimou 20 Quebradas: +8.000 Gold' + (p.level < 400 ? ' e um pouco de XP.' : '.')); }
@@ -4492,8 +4501,9 @@ function bindInput() {
   window.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const k = e.key.toLowerCase(); keys[k] = true; kb(); if (S.mode !== 'play') return; if (k === ' ') { doAttack(); e.preventDefault(); } if (k === '-') zoomBy(0.12); if (k === '=' || k === '+') zoomBy(-0.12); if (k === 'e') useSkill(); if (k === 'f') castExtra(2); if (k === 'g') castExtra(3); if (k === 'b') openSheet('bag'); if (k === 'shift') doDodge(); if (k === 'q') usePot('hp'); if (k === 'r') usePot('mp'); });
   window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; kb(); });
   // zoom da câmera
-  const zoomBy = d => { S.zoom = clamp((S.zoom || 1) + d, 0.55, 1.7); try { localStorage.setItem('drk_zoom', String(S.zoom)); } catch (e) {} };
+  const zoomBy = d => { S.zoom = clamp((S.zoom || 1) + d, 0.35, 2.4); try { localStorage.setItem('drk_zoom', String(S.zoom)); } catch (e) {} };
   $('#h-zo').onclick = () => zoomBy(0.12); $('#h-zi').onclick = () => zoomBy(-0.12);
+  $('#h-cr').onclick = () => { S.zoom = 1; S.yaw = 0; S.pitchUser = false; S.pitch = S.pitch0 || 0.86; try { localStorage.setItem('drk_zoom', '1'); localStorage.removeItem('drk_pitch'); } catch (e) {} };
   $('#gl').addEventListener('wheel', e => { if (S.mode === 'play') zoomBy(e.deltaY > 0 ? 0.08 : -0.08); }, { passive: true });
   // botões
   const hold = (el, fn) => { let iv = null; const stop = () => { clearInterval(iv); iv = null; }; el.addEventListener('pointerdown', e => { e.preventDefault(); fn(); if (!iv) iv = setInterval(fn, 120); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => el.addEventListener(n, stop)); };
@@ -4506,9 +4516,19 @@ function bindInput() {
   $('#sheet').addEventListener('pointerdown', e => { if (e.target === $('#sheet')) closeSheet(); });
   // toque na cena: selecionar monstro; arrastar: girar câmera
   const cv = $('#gl'); let dr = null; const ray = new THREE.Raycaster(), nd = new THREE.Vector2();
-  cv.addEventListener('pointerdown', e => { dr = { id: e.pointerId, x: e.clientX, y: e.clientY, mv: 0, t: performance.now() }; });
-  cv.addEventListener('pointermove', e => { if (!dr || e.pointerId !== dr.id) return; const dx = e.clientX - dr.x; dr.mv += Math.abs(dx) + Math.abs(e.clientY - dr.y); dr.x = e.clientX; dr.y = e.clientY; if (S.mode === 'play') S.yaw -= dx * 0.006; });
+  const ptrs = new Map(); let pinch = null;
+  cv.addEventListener('pointerdown', e => { ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = { d0: Math.hypot(a.x - b.x, a.y - b.y) || 1, z0: S.zoom || 1 }; dr = null; return; } if (ptrs.size === 1) dr = { id: e.pointerId, x: e.clientX, y: e.clientY, mv: 0, t: performance.now() }; });
+  const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) { if (pinch) { try { localStorage.setItem('drk_zoom', String(S.zoom)); } catch (er) {} } pinch = null; } };
+  cv.addEventListener('pointercancel', e => { endPtr(e); dr = null; });
+  cv.addEventListener('pointermove', e => {
+    if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && ptrs.size >= 2) { if (S.mode === 'play') { const [a, b] = [...ptrs.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y) || 1; S.zoom = clamp(pinch.z0 * pinch.d0 / d, 0.35, 2.4); } return; }
+    if (!dr || e.pointerId !== dr.id) return; const dx = e.clientX - dr.x, dy = e.clientY - dr.y; dr.mv += Math.abs(dx) + Math.abs(dy); dr.x = e.clientX; dr.y = e.clientY;
+    if (S.mode === 'play' && dr.mv >= 6) { S.yaw -= dx * 0.006; S.pitch = clamp(S.pitch - dy * 0.004, 0.18, 1.45); S.pitchUser = true; }
+  });
   cv.addEventListener('pointerup', e => {
+    endPtr(e);
+    if (S.pitchUser) { try { localStorage.setItem('drk_pitch', String(S.pitch)); } catch (er) {} }
     if (!dr || S.mode !== 'play') { dr = null; return; }
     if (p.dead && dr.mv < 20) { finishDeath(); dr = null; return; }
     if (dr.mv < 10) { const r = cv.getBoundingClientRect(); nd.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(nd, camera); const objs = S.monsters.filter(m => !m.dying).map(m => m.obj); const hit = ray.intersectObjects(objs, true)[0]; if (hit) { let o = hit.object; while (o && !S.monsters.some(m => m.obj === o)) o = o.parent; const m = S.monsters.find(q => q.obj === o); if (m) { setTarget(m); S.engage = true; } } else npcTap(ray); }
@@ -4565,7 +4585,8 @@ function boot() {
     $('#sheet-x').innerHTML = ic('x', 18);
     const tabIc = ['hero', 'bag', 'anvil', 'bag', 'gem', 'scroll', 'map']; $('#i-dodge').innerHTML = ic('roll', 22); document.querySelectorAll('.tab .t-ico').forEach((el, i) => el.innerHTML = ic(tabIc[i], 22));
     try { S.autoPot = localStorage.getItem('drk_autopot') !== '0'; } catch (e) { S.autoPot = true; }
-    try { const z = parseFloat(localStorage.getItem('drk_zoom')); if (z > 0.5 && z < 1.8) S.zoom = z; } catch (e) {}
+    try { const z = parseFloat(localStorage.getItem('drk_zoom')); if (z > 0.3 && z < 2.5) S.zoom = z; } catch (e) {}
+    try { const pt = parseFloat(localStorage.getItem('drk_pitch')); if (pt >= 0.18 && pt <= 1.45) { S.pitch = pt; S.pitchUser = true; } } catch (e) {}
     try { const o = localStorage.getItem('drk_orient'); if (o === 'port' || o === 'land') S.orient = o; } catch (e) {}
     initGL(); bindInput(); bkBind(); initMini();
     S.mode = 'menu'; applyTheme('city'); buildWorld('city', true);
