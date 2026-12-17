@@ -920,6 +920,14 @@ const MAPS = {
     { kind: 'skeleton', name: 'Guardião Esquecido', hp: 8800, dmg: 430, xp: 4900, zen: 20500, color: 0xb8ae94, scale: 1.25 },
     { kind: 'golem', name: 'Colosso de Pedra', hp: 10800, dmg: 500, xp: 6000, zen: 26000, color: 0x78746a, scale: 1.3 },
     { kind: 'ogre', name: 'Ogro das Ruínas', hp: 12800, dmg: 560, xp: 7200, zen: 31000, color: 0x8a7a52, scale: 1.3 }] },
+  renegade_cemetery: { name: 'Cemitério Renegado', rec: 'Lv. 450+', mons: [
+    { kind: 'zombie', name: 'Zumbi Putrefato', hp: 11200, dmg: 490, xp: 6200, zen: 26500, color: 0x5a6a48, scale: 1.15 },
+    { kind: 'zombie', name: 'Espectro Lamentoso', hp: 13800, dmg: 560, xp: 7600, zen: 32000, color: 0x6a5a88, scale: 1.2 },
+    { kind: 'zombie', name: 'Cavaleiro Zumbi', hp: 16800, dmg: 640, xp: 9200, zen: 38500, color: 0x3a4a3a, scale: 1.35 }] },
+  eclipse_void: { name: 'Vazio do Eclipse', rec: 'Lv. 500+', mons: [
+    { kind: 'golem', name: 'Colosso de Estrela Negra', hp: 24000, dmg: 980, xp: 14000, zen: 52000, color: 0x2a1a4a, scale: 1.45 },
+    { kind: 'dragon', name: 'Wyrm do Eclipse', hp: 30000, dmg: 1200, xp: 18000, zen: 68000, color: 0x6a2ad8, scale: 1.5 },
+    { kind: 'ogre', name: 'Titã do Nada', hp: 38000, dmg: 1500, xp: 24000, zen: 88000, color: 0x1a0a2a, scale: 1.55 }] },
   arena: { name: 'Arena', rec: 'Requer 1+ Reset', mons: [
     { kind: 'golem', name: 'Dominador do Inferno', hp: 9800, dmg: 460, xp: 5600, zen: 24000, color: 0x8a1f24, scale: 1.3, lava: true },
     { kind: 'dragon', name: 'Fênix das Trevas', hp: 14500, dmg: 620, xp: 8400, zen: 35000, color: 0xf59e0b, scale: 1.35 }] }
@@ -929,7 +937,7 @@ const MAPS = {
 const MON_BOOST = { hp: 1.4, dmg: 1.3, xp: 1.15, zen: 1.15 };
 Object.keys(MAPS).forEach(k => (MAPS[k].mons || []).forEach(m => { m.hp = Math.round(m.hp * MON_BOOST.hp); m.dmg = Math.round(m.dmg * MON_BOOST.dmg); m.xp = Math.round(m.xp * MON_BOOST.xp); m.zen = Math.round(m.zen * MON_BOOST.zen); }));
 MAPS.tower = { name: 'Torre dos Heróis', rec: 'Lv. 60+', mons: [] };
-const MAP_KEYS = ['city', 'lorencia', 'jungle', 'devias', 'volcano', 'atlantis', 'queen_castle', 'acid_mount', 'forgotten_ruins', 'arena', 'tower'];
+const MAP_KEYS = ['city', 'lorencia', 'jungle', 'devias', 'volcano', 'atlantis', 'queen_castle', 'acid_mount', 'forgotten_ruins', 'renegade_cemetery', 'eclipse_void', 'arena', 'tower'];
 /* Soberanos: um chefe único por mapa, com padrões próprios e fase 2 */
 const WBOSS = {
   lorencia: { name: 'Rainha Aranha Venenosa', kind: 'spider', color: 0x3a1a5a, scale: 1.6, hpx: 14, pat: ['slam', 'summon', 'rain'] },
@@ -940,9 +948,11 @@ const WBOSS = {
   queen_castle: { name: 'Rainha Sombria', kind: 'siren', color: 0xb23ad8, scale: 1.8, hpx: 14, pat: ['charge', 'rain', 'nova', 'summon'] },
   acid_mount: { name: 'Rei Sapo Ácido', kind: 'frog', color: 0x8ee02a, scale: 1.9, hpx: 14, pat: ['charge', 'rain', 'nova', 'summon'] },
   forgotten_ruins: { name: 'Ogro Gigante Ancestral', kind: 'ogre', color: 0x8a7a52, scale: 1.95, hpx: 15, pat: ['slam', 'charge', 'nova', 'summon'] },
+  renegade_cemetery: { name: 'Ceifador Ossário', kind: 'zombie', color: 0x2a3a28, scale: 2.05, hpx: 17, pat: ['slam', 'charge', 'nova', 'summon', 'rain'] },
+  eclipse_void: { name: 'Soberano do Eclipse', kind: 'dragon', color: 0x4a0a8a, scale: 2.25, hpx: 22, pat: ['slam', 'charge', 'nova', 'summon', 'rain'] },
   arena: { name: 'Imperador Carmesim', kind: 'dragon', color: 0xc21b3a, scale: 1.9, hpx: 16, lava: true, pat: ['charge', 'nova', 'rain', 'summon'] }
 };
-const mapTierIdx = () => Math.min(6, Math.max(0, MAP_KEYS.indexOf(S.mapKey) - 1));
+const mapTierIdx = () => Math.min(8, Math.max(0, MAP_KEYS.indexOf(S.mapKey) - 1));
 
 /* tema visual de cada mapa */
 const THEMES = {
@@ -955,6 +965,8 @@ const THEMES = {
   queen_castle: { top: 0x180a30, mid: 0x6a2a98, bot: 0xe08cff, fog: 0x7b3fa0, fogD: 0.016, hemi: [0xe9c8ff, 0x3a1a5a, 0.95], sun: [0xe8b0ff, 1.0], rim: 0xff88e6, stars: 0.8, tint: [1.03, 0.96, 1.07], amb: 'petal', gc: 0x3d2a5c, sw: '#a24ad8' },
   acid_mount: { top: 0x0c1f0a, mid: 0x3f7a1a, bot: 0xc6ff5a, fog: 0x5a8a1a, fogD: 0.018, hemi: [0xd8ffa0, 0x2a4a10, 0.95], sun: [0xd4ff80, 1.0], rim: 0x9aff2a, stars: 0.0, tint: [0.97, 1.07, 0.9], amb: 'acid', gc: 0x3a4a1c, sw: '#8fd02a' },
   forgotten_ruins: { top: 0x151a30, mid: 0x5a6a8a, bot: 0xe8d8b0, fog: 0x8a8a94, fogD: 0.014, hemi: [0xe8e0d0, 0x4a4a58, 0.95], sun: [0xffe6b8, 1.1], rim: 0x9fd0ff, stars: 0.45, tint: [1.02, 1.0, 1.0], amb: 'mote', gc: 0x7a7466, sw: '#a89c80' },
+  renegade_cemetery: { top: 0x6a7a88, mid: 0x8a9a92, bot: 0xc8d4c0, fog: 0xb0c0b4, fogD: 0.018, hemi: [0xf0f4e8, 0x6a7a68, 1.2], sun: [0xe8f0e0, 1.25], rim: 0xa8d0b8, stars: 0.15, tint: [1.0, 1.03, 0.98], amb: 'mote', gc: 0x7a8a72, sw: '#8a9a80' },
+  eclipse_void: { top: 0x120820, mid: 0x4a2a78, bot: 0xc080ff, fog: 0x6a4a9a, fogD: 0.016, hemi: [0xe8d0ff, 0x3a1a5a, 1.05], sun: [0xd0a0ff, 1.15], rim: 0xff88ff, stars: 1.0, tint: [1.04, 0.96, 1.08], amb: 'petal', gc: 0x3a2a55, sw: '#8a5ad8' },
   arena: { top: 0x220a14, mid: 0x9a3a4a, bot: 0xffa690, fog: 0x8a3340, fogD: 0.015, hemi: [0xffd0c0, 0x4a2430, 0.95], sun: [0xffb890, 1.2], rim: 0xff7a7a, stars: 0.2, tint: [1.06, 0.97, 0.95], amb: 'dust', gc: 0x8a6a4a, sw: '#c7503f' }
 };
 THEMES.tower = THEMES.arena;
@@ -1632,6 +1644,19 @@ function groundTex(key) {
     for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(70,120,50,.28)'; g.beginPath(); g.arc(r() * 512, r() * 512, 8 + r() * 24, 0, TAU); g.fill(); }
     for (let i = 0; i < 26; i++) { let x = r() * 512, y = r() * 512; g.strokeStyle = 'rgba(25,20,15,.55)'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 4; k++) { x += (r() - 0.5) * 60; y += (r() - 0.5) * 60; g.lineTo(x, y); } g.stroke(); }
     speck(500, 'rgba(210,200,170,.22)', 2, 2);
+  } else if (key === 'renegade_cemetery') {
+    g.fillStyle = '#6a7a5a'; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 70; i++) { g.fillStyle = i % 2 ? 'rgba(120,140,100,.35)' : 'rgba(80,100,70,.3)'; g.beginPath(); g.arc(r() * 512, r() * 512, 16 + r() * 40, 0, TAU); g.fill(); }
+    for (let i = 0; i < 24; i++) { const x = r() * 512, y = r() * 512; g.fillStyle = 'rgba(140,150,120,.3)'; g.fillRect(x, y, 12 + r() * 24, 16 + r() * 28); }
+    speck(600, i => (i % 4 ? 'rgba(180,200,150,.22)' : 'rgba(100,140,90,.18)'), 2, 3);
+    speck(80, 'rgba(200,210,180,.4)', 3, 2);
+  } else if (key === 'eclipse_void') {
+    g.fillStyle = '#1a1228'; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 50; i++) { g.fillStyle = i % 2 ? 'rgba(80,40,140,.35)' : 'rgba(30,15,50,.4)'; g.beginPath(); g.arc(r() * 512, r() * 512, 20 + r() * 50, 0, TAU); g.fill(); }
+    for (let i = 0; i < 18; i++) { const x = r() * 512, y = r() * 512, rr = 30 + r() * 60; g.strokeStyle = 'rgba(180,120,255,.25)'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, rr, 0, TAU); g.stroke(); }
+    speck(900, i => (i % 3 ? 'rgba(200,160,255,.35)' : 'rgba(80,40,140,.3)'), 2, 3);
+    em = document.createElement('canvas'); em.width = em.height = 512; const e = em.getContext('2d'); e.fillStyle = '#000'; e.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 28; i++) { const x = r() * 512, y = r() * 512, rr = 8 + r() * 22; const gr = e.createRadialGradient(x, y, 1, x, y, rr); gr.addColorStop(0, 'rgba(220,160,255,.7)'); gr.addColorStop(0.5, 'rgba(120,40,200,.3)'); gr.addColorStop(1, '#000'); e.fillStyle = gr; e.beginPath(); e.arc(x, y, rr, 0, TAU); e.fill(); }
   } else { // arena
     g.fillStyle = '#a07c52'; g.fillRect(0, 0, 512, 512); speck(1800, i => (i % 2 ? 'rgba(220,190,140,.5)' : 'rgba(90,60,40,.4)'), 2, 2);
     for (let i = 0; i < 40; i++) { g.strokeStyle = 'rgba(80,50,30,.25)'; g.lineWidth = 2; g.beginPath(); g.arc(r() * 512, r() * 512, 20 + r() * 40, 0, PI); g.stroke(); }
@@ -2709,6 +2734,59 @@ function buildMonster(def, boss) {
     if (def.name.includes('Gelo') || def.name.includes('Guarda')) { R.armL.visible = true; }
     mesh(R.head, CON(0.07, 0.3, 5), M(0xcfd3dc, { m: 0.8 }), 0, 0.3, 0);
     body.userData.skel = true;
+  } else if (kind === 'zombie') {
+    const flesh = M(c, { r: 0.85 }), rot = M(new THREE.Color(c).multiplyScalar(0.55).getHex(), { r: 0.9 }),
+      boneZ = M(0xc8c0a8, { r: 0.7 }), soulEye = M(0x6aff9a, { e: 0x3aff70, ei: 2.4, r: 0.2 });
+    // pernas arrastadas
+    for (const s of [-1, 1]) {
+      const L = grp(body, s * 0.2, 0.95, 0);
+      cyl(L, flesh, 0.09, 0.07, 0.5, 0, -0.25, 0, 8);
+      const k = grp(L, 0, -0.5, 0);
+      cyl(k, rot, 0.07, 0.055, 0.48, 0, -0.24, 0, 8);
+      box(k, boneZ, 0.16, 0.08, 0.28, 0, -0.48, 0.05);
+      L.userData = { ph: s > 0 ? 0 : PI, knee: k }; R.legs.push(L);
+    }
+    // torso inchado / rasgado
+    sph(body, flesh, 0.48, 0, 1.35, 0.02, 1.05, 1.15, 0.9);
+    sph(body, rot, 0.28, 0.12, 1.45, 0.25, 0.9, 0.7, 0.6);
+    // costelas expostas
+    for (let i = 0; i < 4; i++) {
+      const rib = mesh(body, TOR(0.22, 0.018, PI * 1.1, 4, 10), boneZ, 0, 1.2 + i * 0.1, 0.05);
+      rib.rotation.set(PI / 2, 0, PI * 0.85); rib.scale.set(1 - i * 0.08, 0.7, 1);
+    }
+    // cabeça caída
+    R.head = grp(body, 0, 1.95, 0.05);
+    sph(R.head, flesh, 0.24, 0, 0, 0, 1, 1.05, 1.05);
+    box(R.head, rot, 0.22, 0.1, 0.16, 0, -0.16, 0.06);
+    // mandíbula solta
+    box(R.head, boneZ, 0.16, 0.05, 0.12, 0, -0.22, 0.1).rotation.x = 0.25;
+    for (const s of [-1, 1]) {
+      sph(R.head, M(0x0a0c0a), 0.055, s * 0.09, 0.04, 0.18);
+      sph(R.head, soulEye, 0.035, s * 0.09, 0.04, 0.21).castShadow = false;
+    }
+    // braços desproporcionais
+    for (const [side, s] of [['armL', -1], ['armR', 1]]) {
+      const A = grp(body, s * 0.42, 1.55, 0);
+      sph(A, flesh, 0.1, 0, 0, 0);
+      cyl(A, flesh, 0.06, 0.05, 0.45, 0, -0.22, 0, 7);
+      const e = grp(A, 0, -0.45, 0);
+      cyl(e, rot, 0.05, 0.04, 0.42, 0, -0.2, 0, 7);
+      // mãos com garras
+      for (let i = -1; i <= 1; i++) con(e, boneZ, 0.025, 0.18, i * 0.06, -0.42, 0.04, 4).rotation.x = PI;
+      A.userData.el = e; R[side] = A;
+    }
+    // arma: foice (scythe) no braço direito — destaque do Ceifador / cavaleiros
+    const scythe = grp(R.armR.userData.el, 0, -0.4, 0);
+    cyl(scythe, M(0x2a2418, { r: 0.8 }), 0.035, 0.035, 1.5, 0, 0.55, 0, 6);
+    const blade = mesh(scythe, TOR(0.55, 0.05, PI * 1.15, 5, 14), M(0x8a9a88, { m: 0.7, r: 0.25, e: 0x6aff9a, ei: 0.4 }), 0.15, 1.25, 0);
+    blade.rotation.set(0, 0, -0.4);
+    scythe.rotation.x = -PI / 2.1;
+    // aura de alma em chefes / cavaleiros
+    if (def.scale >= 1.3 || (def.name && def.name.includes('Ceifador'))) {
+      const aura = sph(body, M(0x6aff9a, { e: 0x3aff70, ei: 0.8, t: 1, o: 0.18 }), 0.9, 0, 1.4, 0);
+      aura.castShadow = false;
+      R.aura = aura;
+    }
   } else if (kind === 'golem') {
     const rock = M(c, { r: 0.88, f: 1 }), rock2 = M(new THREE.Color(c).multiplyScalar(0.7).getHex(), { r: 0.9, f: 1 });
     for (const s of [-1, 1]) { const L = grp(body, s * 0.3, 0.9, 0); mesh(L, DOD(0.3), rock, 0, -0.15, 0, 1, 1.4, 1); const k = grp(L, 0, -0.55, 0); mesh(k, DOD(0.26), rock2, 0, -0.18, 0, 1, 1.2, 1.2); L.userData = { ph: s > 0 ? 0 : PI, knee: k }; R.legs.push(L); }
@@ -2800,7 +2878,8 @@ function buildMonster(def, boss) {
 
 function animateMonster(m, T, dt) {
   const o = m.obj, R = o.userData.R, k = o.userData.kind, mv = m.moving;
-  const ph = T * (mv ? 7.5 : 1.8) + m.seed;
+  const zSlow = k === 'zombie' ? 0.55 : 1;
+  const ph = T * (mv ? 7.5 * zSlow : 1.8) + m.seed;
   const sw = Math.sin(ph) * (mv ? 1 : 0.15);
   R.legs.forEach(L => {
     const q = L.userData;
@@ -2818,6 +2897,7 @@ function animateMonster(m, T, dt) {
     if (R.armR.userData.el) { R.armR.userData.el.rotation.x = -0.3 - atk * 0.6; R.armL.userData.el.rotation.x = -0.3; }
   }
   if (R.head && k !== 'kraken') { R.head.rotation.x = -atk * 0.5 + Math.sin(T * 1.3 + m.seed) * 0.04; R.head.rotation.y = Math.sin(T * 0.9 + m.seed) * (mv ? 0.05 : 0.2); }
+  if (R.aura && R.aura.material) { R.aura.material.opacity = 0.12 + Math.sin(T * 2.2 + m.seed) * 0.08; R.aura.scale.setScalar(0.95 + Math.sin(T * 1.6 + m.seed) * 0.08); }
   if (R.jaw) R.jaw.rotation.x = 0.12 + atk * 0.75 + Math.sin(T * 2.2 + m.seed) * 0.05;
   if (R.neckSegs) R.neckSegs.forEach((sg, i) => { sg.rotation.z = Math.sin(T * 1.4 + i * 0.6 + m.seed) * 0.05; });
   if (R.mane) R.mane.forEach((g, i) => { g.rotation.x = -1.25 + (i % 3) * 0.2 + Math.sin(T * 3 + i) * 0.07 - atk * 0.2; });
@@ -2979,6 +3059,242 @@ function buildWorld(key, menu) {
     ringPositions(r, 0, 50, 14, 6).forEach(([x, z]) => { const m = cyl(g, M(0x4a7a38, { r: 0.95 }), 1.2 + r() * 1.5, 1.2 + r() * 1.5, 0.05, x, 0.04, z, 12); m.castShadow = false; });
     // tochas de chama azul
     [[8, 8], [-8, 8], [8, -8], [-8, -8]].forEach(([x, z]) => { cyl(g, stoneD, 0.25, 0.3, 2.2, x * 1.6, 1.1, z * 1.6, 6); flameProp(g, x * 1.6, 2.5, z * 1.6, 0x6ac8ff, 0.8); });
+  } else if (key === 'renegade_cemetery') {
+    const stone = M(0x9aa090, { r: 0.82 }), stoneD = M(0x7a8070, { r: 0.88 }), moss = M(0x6a8a5a, { r: 0.8 }), bone = M(0xe8e0c8, { r: 0.55 }), soul = M(0xc8e8d0, { e: 0xa0d0b0, ei: 0.9, r: 0.35 });
+    // cripta central semi-enterrada
+    const crypt = grp(g, 0, 0, -18);
+    box(crypt, stone, 10, 3.2, 8, 0, 1.6, 0);
+    box(crypt, stoneD, 11.2, 0.5, 9.2, 0, 3.4, 0);
+    // frontão triangular
+    con(crypt, stone, 6.2, 2.4, 0, 4.6, 0, 3).rotation.y = PI / 4; con(crypt, stone, 6.2, 2.4, 0, 4.6, 0, 3).scale.z = 0.55;
+    // entrada escura
+    box(crypt, M(0x0a0c0a, { r: 1 }), 3.2, 2.6, 0.4, 0, 1.4, 4.05);
+    // pilares da entrada
+    for (const s of [-1, 1]) { cyl(crypt, stoneD, 0.35, 0.4, 3.4, s * 2.4, 1.7, 3.9, 8); box(crypt, stone, 0.9, 0.3, 0.9, s * 2.4, 3.5, 3.9); flameProp(crypt, s * 2.4, 3.9, 3.9, 0x6aff9a, 0.55); }
+    // grade de ferro na porta
+    for (let i = 0; i < 5; i++) cyl(crypt, M(0x1a1a1a, { m: 0.6, r: 0.4 }), 0.04, 0.04, 2.2, (i - 2) * 0.55, 1.3, 4.15, 5);
+    // lápides espalhadas
+    ringPositions(r, 0, 52, 28, 8).forEach(([x, z], i) => {
+      const t = grp(g, x, 0, z); t.rotation.y = r() * TAU;
+      const h = 1.1 + r() * 1.4;
+      box(t, i % 3 ? stone : stoneD, 0.7 + r() * 0.35, h, 0.22, 0, h / 2, 0);
+      if (i % 4 === 0) { // cruz
+        box(t, stone, 0.18, h * 0.9, 0.14, 0, h * 0.9, 0);
+        box(t, stone, 0.7, 0.16, 0.14, 0, h * 1.15, 0);
+      } else if (i % 5 === 0) {
+        // arco quebrado
+        mesh(t, TOR(0.35, 0.08, PI, 4, 10), stone, 0, h + 0.15, 0).rotation.x = PI / 2;
+      }
+      if (r() > 0.55) box(t, moss, 0.85, 0.08, 0.35, 0, 0.06, 0.05);
+    });
+    // árvores mortas retorcidas
+    ringPositions(r, 0, 55, 16, 9).forEach(([x, z]) => {
+      const t = grp(g, x, 0, z); t.rotation.y = r() * TAU;
+      const h = 3.5 + r() * 3;
+      cyl(t, M(0x2a2418, { r: 0.95 }), 0.14, 0.28, h, 0, h / 2, 0, 6).rotation.z = (r() - 0.5) * 0.35;
+      for (let k = 0; k < 4; k++) {
+        const a = k * 1.4 + r(), br = cyl(t, M(0x2a2418, { r: 0.95 }), 0.05, 0.03, 1.2 + r() * 1.2, Math.cos(a) * 0.3, h * (0.45 + r() * 0.35), Math.sin(a) * 0.3, 5);
+        br.rotation.set((r() - 0.5) * 0.8, 0, (r() - 0.5) * 1.2);
+      }
+    });
+    // montes de ossos
+    ringPositions(r, 0, 48, 14, 7).forEach(([x, z]) => {
+      for (let k = 0; k < 5; k++) {
+        const b = cyl(g, bone, 0.04, 0.03, 0.5 + r() * 0.4, x + (r() - 0.5) * 1.2, 0.15 + r() * 0.2, z + (r() - 0.5) * 1.2, 5);
+        b.rotation.set(r() * 1.5, r() * TAU, r() * 1.2);
+      }
+      sph(g, bone, 0.18 + r() * 0.08, x, 0.22, z, 1, 0.9, 1.1); // crânio
+    });
+    // poças de neblina verde (soul mist)
+    const mistM = M(0xd8e8d8, { e: 0xb8d0c0, ei: 0.45, t: 1, o: 0.32 });
+    ringPositions(r, 0, 50, 12, 8).forEach(([x, z]) => {
+      const m = cyl(g, mistM, 2.2 + r() * 2.5, 2.2 + r() * 2.5, 0.08, x, 0.06, z, 16); m.castShadow = false;
+    });
+    animated.push({ fn: (T) => { mistM.opacity = 0.22 + Math.sin(T * 0.6) * 0.1; mistM.emissiveIntensity = 0.35 + Math.sin(T * 1.0) * 0.15; } });
+    // tochas de alma verde
+    [[10, 10], [-10, 10], [10, -10], [-10, -10], [0, 22], [0, -28]].forEach(([x, z]) => {
+      cyl(g, stoneD, 0.22, 0.28, 2.0, x, 1.0, z, 6);
+      flameProp(g, x, 2.3, z, 0x6aff9a, 0.7);
+    });
+    // portões laterais quebrados
+    for (const s of [-1, 1]) {
+      const gt = grp(g, s * 28, 0, 0); gt.rotation.y = s > 0 ? -0.4 : 0.4;
+      box(gt, stoneD, 1.2, 4.2, 0.5, 0, 2.1, 0);
+      for (let i = 0; i < 4; i++) cyl(gt, M(0x1a1a1a, { m: 0.5 }), 0.05, 0.05, 3.6, (i - 1.5) * 0.7, 1.9, 0.4, 5);
+      box(gt, stone, 3.2, 0.4, 0.6, 0.8, 4.0, 0);
+    }
+    // rochas cobertas de musgo
+    ringPositions(r, 0, 54, 18, 9).forEach(([x, z]) => rock(g, x, z, 0.7 + r() * 1.0, 0x3a4a38));
+
+    // ===== EXTRAS VISUAIS: Cemitério Renegado =====
+    // lua cheia gigante no céu, com halo pálido
+    const moonM = M(0xeef4e0, { e: 0xdfe8d0, ei: 1.1, r: 0.6 });
+    const moon = mesh(g, SPH(), moonM, 30, 34, -62, 9, 9, 9); moon.castShadow = false;
+    const halo = mesh(g, TOR(11.5, 0.5, TAU, 6, 48), M(0xc8e8d0, { e: 0xa8d8b8, ei: 0.8, t: 1, o: 0.35 }), 30, 34, -62); halo.castShadow = false;
+    animated.push({ fn: (T) => { halo.scale.setScalar(1 + Math.sin(T * 0.5) * 0.04); } });
+    // círculo ritual no chão, em frente à cripta, com runas e pentágono
+    const ritM = M(0x6aff9a, { e: 0x40e080, ei: 1.3, r: 0.4 });
+    const rit = grp(g, 0, 0.06, 6);
+    for (const rr of [5.2, 6.4]) { const t = mesh(rit, TOR(rr, 0.07, TAU, 5, 56), ritM, 0, 0, 0); t.rotation.x = PI / 2; t.castShadow = false; }
+    for (let i = 0; i < 5; i++) {
+      const a1 = i / 5 * TAU, a2 = ((i + 2) % 5) / 5 * TAU;
+      const x1 = Math.cos(a1) * 5.2, z1 = Math.sin(a1) * 5.2, x2 = Math.cos(a2) * 5.2, z2 = Math.sin(a2) * 5.2;
+      const len = Math.hypot(x2 - x1, z2 - z1), ln = box(rit, ritM, len, 0.05, 0.1, (x1 + x2) / 2, 0, (z1 + z2) / 2);
+      ln.rotation.y = -Math.atan2(z2 - z1, x2 - x1); ln.castShadow = false;
+      const pil = cyl(rit, stoneD, 0.2, 0.26, 1.1, Math.cos(a1) * 6.4, 0.55, Math.sin(a1) * 6.4, 6);
+      mesh(rit, OCT(0.2), soul, Math.cos(a1) * 6.4, 1.4, Math.sin(a1) * 6.4).castShadow = false;
+    }
+    animated.push({ fn: (T) => { ritM.emissiveIntensity = 1.0 + Math.sin(T * 1.6) * 0.5; rit.rotation.y = T * 0.08; } });
+    // mãos esqueléticas saindo da terra
+    ringPositions(r, 0, 46, 22, 8).forEach(([x, z]) => {
+      const h = grp(g, x, 0, z); h.rotation.y = r() * TAU; h.rotation.x = (r() - 0.5) * 0.3;
+      cyl(h, bone, 0.05, 0.07, 0.75, 0, 0.35, 0, 5);
+      for (let f = 0; f < 4; f++) {
+        const fg = cyl(h, bone, 0.016, 0.022, 0.32, (f - 1.5) * 0.065, 0.88, 0, 4);
+        fg.rotation.z = (f - 1.5) * 0.28; fg.rotation.x = (r() - 0.5) * 0.7;
+      }
+      const th = cyl(h, bone, 0.016, 0.022, 0.25, 0.16, 0.8, 0, 4); th.rotation.z = -0.9;
+    });
+    // almas errantes que sobem e flutuam
+    const wispM = M(0xc8ffd8, { e: 0x90ffb8, ei: 2.0, t: 1, o: 0.7 });
+    const wisps = [];
+    for (let i = 0; i < 18; i++) {
+      const a = r() * TAU, d = 6 + r() * 46;
+      const w = grp(g, Math.cos(a) * d, 0, Math.sin(a) * d);
+      const hd = sph(w, wispM, 0.22, 0, 0, 0, 1, 1.3, 1); hd.castShadow = false;
+      const tl = con(w, wispM, 0.14, 0.9, 0, -0.55, 0, 6); tl.rotation.x = PI; tl.castShadow = false;
+      wisps.push({ w, ph: r() * 6, sp: 0.4 + r() * 0.5, hy: 1.4 + r() * 2.2, bx: w.position.x, bz: w.position.z, ra: 0.8 + r() * 1.6 });
+    }
+    animated.push({ fn: (T) => { for (const o of wisps) { o.w.position.y = o.hy + Math.sin(T * o.sp + o.ph) * 0.7; o.w.position.x = o.bx + Math.cos(T * o.sp * 0.6 + o.ph) * o.ra; o.w.position.z = o.bz + Math.sin(T * o.sp * 0.6 + o.ph) * o.ra; } } });
+    // corvos circulando no alto
+    const ravenM = M(0x0c0e0c, { r: 0.9 });
+    const ravens = [];
+    for (let i = 0; i < 9; i++) {
+      const rv = grp(g, 0, 0, 0);
+      sph(rv, ravenM, 0.2, 0, 0, 0, 1, 0.7, 1.7).castShadow = false;
+      const wl = box(rv, ravenM, 0.9, 0.04, 0.32, -0.5, 0.02, 0), wr = box(rv, ravenM, 0.9, 0.04, 0.32, 0.5, 0.02, 0);
+      wl.castShadow = wr.castShadow = false;
+      ravens.push({ rv, wl, wr, ph: r() * TAU, R: 14 + r() * 26, h: 9 + r() * 7, sp: 0.18 + r() * 0.16, dir: i % 2 ? 1 : -1 });
+    }
+    animated.push({ fn: (T) => { for (const o of ravens) { const a = o.ph + T * o.sp * o.dir; o.rv.position.set(Math.cos(a) * o.R, o.h + Math.sin(T * 0.7 + o.ph) * 0.8, Math.sin(a) * o.R); o.rv.rotation.y = -a + (o.dir > 0 ? 0 : PI); const f = Math.sin(T * 7 + o.ph) * 0.6; o.wl.rotation.z = f; o.wr.rotation.z = -f; } } });
+    // caixões abertos e covas recém-cavadas
+    ringPositions(r, 0, 44, 7, 12).forEach(([x, z]) => {
+      const c = grp(g, x, 0, z); c.rotation.y = r() * TAU;
+      const wood = M(0x3a2a1c, { r: 0.9 });
+      box(c, M(0x1a1410, { r: 1 }), 1.1, 0.08, 2.3, 0, 0.05, 0);
+      box(c, wood, 0.1, 0.5, 2.3, -0.55, 0.28, 0); box(c, wood, 0.1, 0.5, 2.3, 0.55, 0.28, 0);
+      box(c, wood, 1.2, 0.5, 0.1, 0, 0.28, -1.15); box(c, wood, 1.2, 0.5, 0.1, 0, 0.28, 1.15);
+      const lid = box(c, wood, 1.2, 0.1, 2.3, 0.9, 0.12, 0.7); lid.rotation.set(0.15, 0.5, 0.2);
+      sph(c, M(0x2a2018, { r: 1 }), 0.6, 1.4, 0.08, -1.2, 1.4, 0.35, 1);
+    });
+    // lanternas penduradas em postes tortos
+    [[-16, -6], [16, -6], [-14, 18], [14, 18]].forEach(([x, z]) => {
+      const lp = grp(g, x, 0, z);
+      cyl(lp, M(0x2a2218, { r: 0.9 }), 0.08, 0.12, 3.4, 0, 1.7, 0, 5).rotation.z = 0.08;
+      box(lp, M(0x2a2218, { r: 0.9 }), 1.0, 0.08, 0.08, 0.45, 3.35, 0);
+      cyl(lp, M(0x1a1a1a, { m: 0.6 }), 0.01, 0.01, 0.5, 0.9, 3.1, 0, 3);
+      flameProp(lp, 0.9, 2.7, 0, 0x7aff9a, 0.5);
+    });
+  } else if (key === 'eclipse_void') {
+    const voidS = M(0x2a1a48, { r: 0.9 }), voidD = M(0x140a28, { r: 0.95 }), crystal = M(0xc080ff, { e: 0xa040ff, ei: 1.6, r: 0.25 }),
+      glowP = M(0xff88ff, { e: 0xff66ff, ei: 1.8, r: 0.2 }), obsidian = M(0x1a0a22, { r: 0.35, m: 0.7 });
+    // círculo de eclipse no céu (sprite alto)
+    const eclipse = mesh(g, TOR(8, 1.2, TAU, 8, 48), M(0x2a0a40, { e: 0x8a40ff, ei: 0.9, r: 0.3 }), 0, 28, -40);
+    eclipse.rotation.x = 0.35; eclipse.castShadow = false;
+    const disc = mesh(g, CYL(6.2, 6.2, 0.3, 32), M(0x0a0612, { r: 1 }), 0, 28, -40); disc.rotation.x = PI / 2; disc.castShadow = false;
+    const corona = mesh(g, TOR(7.2, 0.35, TAU, 6, 40), M(0xffa0ff, { e: 0xff80ff, ei: 2.0, r: 0.2 }), 0, 28, -40);
+    corona.rotation.x = 0.35; corona.castShadow = false;
+    animated.push({ fn: (T) => { corona.rotation.z = T * 0.15; eclipse.rotation.z = -T * 0.08; } });
+    // pilares de obsidiana flutuantes com cristais
+    ringPositions(r, 0, 42, 10, 12).forEach(([x, z], i) => {
+      const h = 4 + r() * 6, p = grp(g, x, 0, z);
+      box(p, obsidian, 1.1 + r() * 0.5, h, 1.1 + r() * 0.5, 0, h / 2 + 0.8 + Math.sin(i) * 0.4, 0);
+      mesh(p, OCT(0.55 + r() * 0.25), crystal, 0, h + 1.4 + Math.sin(i) * 0.4, 0, 1, 1.4, 1).castShadow = false;
+      if (i % 2 === 0) flameProp(p, 0, h + 2.2, 0, 0xc080ff, 0.55);
+    });
+    // plataforma central rachada
+    cyl(g, voidS, 9, 9, 0.5, 0, 0.2, 0, 28);
+    for (let i = 0; i < 8; i++) {
+      const a = i / 8 * TAU, rr = 4 + (i % 3);
+      box(g, voidD, 2.2, 0.35, 0.5, Math.cos(a) * rr, 0.45, Math.sin(a) * rr).rotation.y = -a;
+    }
+    mesh(g, OCT(1.8), crystal, 0, 2.2, 0, 1, 1.8, 1).castShadow = false;
+    flameProp(g, 0, 4.2, 0, 0xff88ff, 0.9);
+    // ruínas flutuantes
+    ringPositions(r, 0, 50, 14, 10).forEach(([x, z], i) => {
+      const y = 1.5 + r() * 3.5, blk = box(g, voidS, 1.5 + r() * 2, 0.7 + r() * 1.2, 1.2 + r(), x, y, z);
+      blk.rotation.set((r() - 0.5) * 0.4, r() * TAU, (r() - 0.5) * 0.3);
+      if (i % 3 === 0) mesh(g, OCT(0.4), glowP, x, y + 1.2, z).castShadow = false;
+    });
+    // anéis no chão (runas do vazio)
+    for (let i = 1; i <= 4; i++) {
+      const rr = mesh(g, TOR(i * 5.5, 0.06, TAU, 5, 48), M(0xa060ff, { e: 0x8040ff, ei: 1.2, r: 0.3 }), 0, 0.08, 0);
+      rr.rotation.x = PI / 2; rr.castShadow = false;
+    }
+    animated.push({ fn: (T) => { /* runas pulsam via material shared is hard; skip */ } });
+    // cristais no chão
+    ringPositions(r, 0, 54, 20, 8).forEach(([x, z]) => {
+      const h = 1.2 + r() * 2.2;
+      con(g, crystal, 0.25 + r() * 0.2, h, x, h / 2, z, 6).castShadow = false;
+    });
+    // rochas escuras
+    ringPositions(r, 0, 55, 16, 9).forEach(([x, z]) => rock(g, x, z, 0.8 + r() * 1.2, 0x2a1a40));
+
+    // ===== EXTRAS VISUAIS: Vazio do Eclipse =====
+    // coluna de energia vertical saindo do cristal central
+    const beamM = M(0xe0a8ff, { e: 0xc070ff, ei: 1.8, t: 1, o: 0.28 });
+    const beam = cyl(g, beamM, 0.9, 1.5, 40, 0, 20, 0, 16); beam.castShadow = false;
+    const beam2 = cyl(g, M(0xffffff, { e: 0xffd0ff, ei: 2.4, t: 1, o: 0.5 }), 0.25, 0.4, 40, 0, 20, 0, 10); beam2.castShadow = false;
+    animated.push({ fn: (T) => { beam.scale.x = beam.scale.z = 1 + Math.sin(T * 2.2) * 0.12; beamM.emissiveIntensity = 1.5 + Math.sin(T * 1.7) * 0.6; beam2.rotation.y = T * 2; } });
+    // anéis de energia subindo pela coluna
+    const bring = [];
+    for (let i = 0; i < 6; i++) {
+      const rr = mesh(g, TOR(1.6, 0.05, TAU, 5, 36), M(0xff99ff, { e: 0xff66ff, ei: 1.8, t: 1, o: 0.6 }), 0, 0, 0); rr.rotation.x = PI / 2; rr.castShadow = false;
+      bring.push({ rr, off: i / 6 });
+    }
+    animated.push({ fn: (T) => { for (const o of bring) { const k = (T * 0.22 + o.off) % 1; o.rr.position.y = 2 + k * 30; o.rr.scale.setScalar(1 + k * 1.4); o.rr.material.opacity = 0.65 * (1 - k); } } });
+    // rachaduras de luz no chão (fendas do vazio)
+    const crackM = M(0xd070ff, { e: 0xb040ff, ei: 1.8, r: 0.3 });
+    for (let c = 0; c < 9; c++) {
+      let a = c / 9 * TAU + r() * 0.3, d = 6 + r() * 4, px = Math.cos(a) * d, pz = Math.sin(a) * d;
+      for (let k = 0; k < 7; k++) {
+        const a2 = a + (r() - 0.5) * 0.7, len = 2 + r() * 3, nx = px + Math.cos(a2) * len, nz = pz + Math.sin(a2) * len;
+        const sg = box(g, crackM, len, 0.04, 0.12 + r() * 0.1, (px + nx) / 2, 0.07, (pz + nz) / 2); sg.rotation.y = -Math.atan2(nz - pz, nx - px); sg.castShadow = false;
+        px = nx; pz = nz; a = a2; if (Math.hypot(px, pz) > 56) break;
+      }
+    }
+    animated.push({ fn: (T) => { crackM.emissiveIntensity = 1.4 + Math.sin(T * 1.3) * 0.7; } });
+    // fragmentos orbitando a plataforma central
+    const orbM = M(0xb070ff, { e: 0x8030ff, ei: 1.4, r: 0.3 });
+    const orbs = [];
+    for (let i = 0; i < 14; i++) {
+      const o = mesh(g, i % 3 ? OCT(0.35 + r() * 0.3) : ICO(0.4, 0), i % 3 ? orbM : glowP, 0, 0, 0); o.castShadow = false;
+      orbs.push({ o, ph: i / 14 * TAU, R: 8 + (i % 4) * 2.2, h: 3 + (i % 5) * 1.6, sp: 0.25 + (i % 3) * 0.1, sx: r() * 2 });
+    }
+    animated.push({ fn: (T) => { for (const q of orbs) { const a = q.ph + T * q.sp; q.o.position.set(Math.cos(a) * q.R, q.h + Math.sin(T * 0.9 + q.ph) * 0.7, Math.sin(a) * q.R); q.o.rotation.set(T * 0.8 + q.sx, T * 1.1, 0); } } });
+    // buraco negro pequeno suspenso com disco de acreção, ao lado do eclipse
+    const bh = grp(g, -34, 14, -26);
+    sph(bh, M(0x000000, { r: 1 }), 2.2, 0, 0, 0).castShadow = false;
+    const acc1 = mesh(bh, TOR(3.6, 0.35, TAU, 6, 48), M(0xff90ff, { e: 0xff60ff, ei: 1.9, r: 0.3 }), 0, 0, 0); acc1.rotation.x = 1.25; acc1.castShadow = false;
+    const acc2 = mesh(bh, TOR(4.6, 0.18, TAU, 5, 48), M(0x9a50ff, { e: 0x7030ff, ei: 1.5, r: 0.3 }), 0, 0, 0); acc2.rotation.x = 1.25; acc2.castShadow = false;
+    animated.push({ fn: (T) => { acc1.rotation.z = T * 0.9; acc2.rotation.z = -T * 0.6; bh.position.y = 14 + Math.sin(T * 0.5) * 0.8; } });
+    // estrelas cadentes em fenda: lanças de luz diagonais no horizonte
+    const shM = M(0xffffff, { e: 0xe8b0ff, ei: 2.2, t: 1, o: 0.8 });
+    const shoots = [];
+    for (let i = 0; i < 5; i++) {
+      const sm = box(g, shM, 4.5, 0.08, 0.08, 0, 0, 0); sm.castShadow = false; sm.rotation.z = -0.5;
+      shoots.push({ sm, ph: i / 5, x0: -60 + r() * 120, z0: -65 - r() * 15, y0: 38 + r() * 14 });
+    }
+    animated.push({ fn: (T) => { for (const q of shoots) { const k = (T * 0.13 + q.ph) % 1; q.sm.position.set(q.x0 + k * 40, q.y0 - k * 22, q.z0); q.sm.material.opacity = Math.sin(k * PI) * 0.9; } } });
+    // arcos de pedra suspensos (portais quebrados)
+    [[-26, -20], [26, -22], [0, 34]].forEach(([x, z], i) => {
+      const ar = grp(g, x, 0, z); ar.rotation.y = Math.atan2(-x, -z);
+      for (const sd of [-1, 1]) box(ar, obsidian, 1.1, 7 - i * 0.6, 1.1, sd * 3, 3.5, 0);
+      mesh(ar, TOR(3, 0.55, PI, 6, 22), obsidian, 0, 7 - i * 0.6, 0);
+      const pt = mesh(ar, TOR(2.1, 0.09, TAU, 5, 40), glowP, 0, 4.6, 0); pt.castShadow = false;
+      const pd = mesh(ar, CYL(2.0, 2.0, 0.05, 28), M(0x6a20c0, { e: 0x7a30e0, ei: 1.1, t: 1, o: 0.45 }), 0, 4.6, 0); pd.rotation.x = PI / 2; pd.castShadow = false;
+      animated.push({ fn: (T) => { pt.rotation.z = T * (0.6 + i * 0.2); } });
+    });
   } else { // arena
     ring(g, 0, 0, ARENA_R + 4, 24, (x, z, a, i) => { cyl(g, M(0x8a6a4a, { r: 0.8 }), 1.1, 1.3, 6 + (i % 3), x, 3, z, 8); if (i % 2) flameProp(g, x * 0.96, 7.3, z * 0.96, 0xff8a40, 1.0); });
     ring(g, 0, 0, 34, 16, (x, z, a, i) => { const bn = box(g, M(i % 2 ? 0xb91c1c : 0x1e3a8a, { r: 0.8 }), 0.08, 3.4, 1.4, x, 3.5, z); bn.rotation.y = -a; cyl(g, M(0x2a2018), 0.06, 0.06, 5.4, x, 2.7, z, 5); });
@@ -2987,7 +3303,7 @@ function buildWorld(key, menu) {
   }
   // muralha no limite do mapa (círculo de raio ARENA_R + 1.6), com ameias e torres brilhantes
   {
-    const WS = { city: [0x8a7d8f, 0xf4c878], lorencia: [0x8f8f96, 0xffe27a], jungle: [0x5f7a52, 0x5eead4], devias: [0xbcd8f0, 0x9fd8ff], volcano: [0x2b1d1b, 0xff6a1a], atlantis: [0x6fb8bc, 0x4af0c8], queen_castle: [0x4a2a6a, 0xff88e6], acid_mount: [0x3a4a22, 0x9aff2a], forgotten_ruins: [0x6a6658, 0x8fd0ff], arena: [0x7a3a40, 0xff7a7a] };
+    const WS = { city: [0x8a7d8f, 0xf4c878], lorencia: [0x8f8f96, 0xffe27a], jungle: [0x5f7a52, 0x5eead4], devias: [0xbcd8f0, 0x9fd8ff], volcano: [0x2b1d1b, 0xff6a1a], atlantis: [0x6fb8bc, 0x4af0c8], queen_castle: [0x4a2a6a, 0xff88e6], acid_mount: [0x3a4a22, 0x9aff2a], forgotten_ruins: [0x6a6658, 0x8fd0ff], renegade_cemetery: [0x7a8a78, 0xb8d0a8], eclipse_void: [0x3a2a55, 0xc080ff], arena: [0x7a3a40, 0xff7a7a] };
     const [wc, wg] = WS[key] || [th.mid, 0xffffff];
     const WR = ARENA_R + 1.6, N = 72, segW = TAU * WR / N + 0.25, wh = 2.6;
     const stone = M(wc, { r: 0.9 }), dark = M(new THREE.Color(wc).multiplyScalar(0.72).getHex(), { r: 0.95 }), glow = M(wg, { e: wg, ei: 1.5, r: 0.3 });
@@ -3140,7 +3456,7 @@ function spawnMonster(def, opts = {}) {
   const m = {
     def, obj, x, z, hp: def.hp * hpMul, maxHp: def.hp * hpMul, dmg: def.dmg * (boss && !def.isBoss ? 1.5 : 1), boss, name: boss && !def.isBoss ? 'Elite ' + def.name : def.name,
     seed: Math.random() * 10, state: 'idle', wanderT: 0, wx: x, wz: z, atkT: Math.random(), hitT: 0, atkAnim: 0, moving: false, dying: false, dieT: 0.7,
-    r: 0.9 * def.scale * (boss ? 1.5 : 1), speed: 2.2 + Math.random() * 0.8 + (def.kind === 'spider' ? 1.2 : 0), flash: 0
+    r: 0.9 * def.scale * (boss ? 1.5 : 1), speed: 2.2 + Math.random() * 0.8 + (def.kind === 'spider' ? 1.2 : 0) + (def.kind === 'zombie' ? -0.45 : 0), flash: 0
   };
   S.monsters.push(m); return m;
 }
