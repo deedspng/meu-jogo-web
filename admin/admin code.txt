@@ -1,7 +1,0 @@
-/lvlexp400- coloca heroi nivel 400
-/pedramax999- adiciona 999 de todas as pedras
-/gold100- adiciona 100k
-/gold1000- adiciona 1.000.000
-/forjarmax - todos os itens full upados
-/despertarexp1 - desperta 1 nivel
-/zerardespertar - zera o despertar
