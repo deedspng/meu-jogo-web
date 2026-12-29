@@ -6900,6 +6900,128 @@ function poseWarriorHands(root, model) {
     } catch (err) { baseMeshes.forEach(base => { base.visible = true; }); console.warn('Guerreiro: erro ao preparar o GLB.', err); }
   }, err => { if (root.userData.warriorToken !== token) return; baseMeshes.forEach(base => { base.visible = true; }); console.warn('Guerreiro: não foi possível carregar o novo modelo GLB.', err); });
 }
+function attachMageModel(root) {
+  if (!root || root.userData.cls !== 'DW' || !THREE.GLTFLoader) return;
+  const token = {}; root.userData.mageToken = token;
+  const baseMeshes = root.userData.baseMeshes || [];
+  baseMeshes.forEach(mesh => { mesh.visible = false; });
+  // O GLB já traz o cajado animado; oculta as armas procedurais que ficariam soltas.
+  const R = root.userData.R;
+  if (R) [R.weaponMesh, R.offMesh].forEach(mesh => { if (mesh) mesh.visible = false; });
+  loadPackedGLTF('characters', 'mage_mente_religieuse').then(gltf => {
+    if (root.userData.mageToken !== token || !root.parent) return;
+    try {
+      const source = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+      if (!source) throw new Error('O GLB do mago não contém uma cena.');
+      const model = cloneMonsterScene(source);
+      model.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; } });
+      model.updateMatrixWorld(true);
+      const bounds = new THREE.Box3().setFromObject(model);
+      const size = bounds.getSize(new THREE.Vector3());
+      if (!Number.isFinite(size.x + size.y + size.z) || size.y <= 0) throw new Error('O GLB do mago não tem dimensões válidas.');
+      const fit = 2.25 / size.y;
+      model.scale.setScalar(fit);
+      model.position.set(-((bounds.min.x + bounds.max.x) * 0.5) * fit, -bounds.min.y * fit, -((bounds.min.z + bounds.max.z) * 0.5) * fit);
+      const holder = new THREE.Group(); holder.name = 'MageGLB'; holder.add(model); root.add(holder);
+      const mixer = new THREE.AnimationMixer(model), clips = gltf.animations || [];
+      const findClip = re => clips.find(clip => re.test(clip.name));
+      const found = { idle: findClip(/idle/i), walk: findClip(/walk/i), run: findClip(/run/i), attack: findClip(/attack/i), hurt: findClip(/hit|hurt/i), death: findClip(/death|die/i), jump: findClip(/jump/i) };
+      const actions = {};
+      Object.keys(found).forEach(key => {
+        const clip = found[key]; if (!clip) return;
+        const action = mixer.clipAction(clip);
+        if (['attack', 'hurt', 'death', 'jump'].includes(key)) { action.setLoop(THREE.LoopOnce, 1); action.clampWhenFinished = true; }
+        else action.setLoop(THREE.LoopRepeat, Infinity);
+        actions[key] = action;
+      });
+      const rig = { holder, model, mixer, actions, action: null, animKey: '' };
+      root.userData.mageRig = rig;
+      if (actions.idle) { actions.idle.play(); rig.action = actions.idle; rig.animKey = 'idle'; }
+    } catch (err) {
+      if (root.userData.mageToken === token) { baseMeshes.forEach(mesh => { mesh.visible = true; }); if (R) [R.weaponMesh, R.offMesh].forEach(mesh => { if (mesh) mesh.visible = true; }); }
+      console.warn('Mago: erro ao preparar o GLB.', err);
+    }
+  }).catch(err => {
+    if (root.userData.mageToken !== token) return;
+    baseMeshes.forEach(mesh => { mesh.visible = true; });
+    if (R) [R.weaponMesh, R.offMesh].forEach(mesh => { if (mesh) mesh.visible = true; });
+    console.warn('Mago: não foi possível carregar o novo modelo GLB.', err);
+  });
+}
+function attachArcherModel(root) {
+  if (!root || root.userData.cls !== 'ELF' || !THREE.GLTFLoader) return;
+  const token = {}; root.userData.archerToken = token;
+  const baseMeshes = root.userData.baseMeshes || [];
+  baseMeshes.forEach(mesh => { mesh.visible = false; });
+  loadPackedGLTF('characters', 'arqueiro').then(gltf => {
+    if (root.userData.archerToken !== token || !root.parent) return;
+    try {
+      const source = gltf.scene || (gltf.scenes && gltf.scenes[0]);
+      if (!source) throw new Error('O GLB do arqueiro não contém uma cena.');
+      const model = cloneMonsterScene(source);
+      model.traverse(o => { if (o.isMesh) { o.frustumCulled = false; o.castShadow = true; o.receiveShadow = true; } });
+      model.updateMatrixWorld(true);
+      const bounds = new THREE.Box3().setFromObject(model), size = bounds.getSize(new THREE.Vector3());
+      if (!Number.isFinite(size.x + size.y + size.z) || size.y <= 0) throw new Error('O GLB do arqueiro não tem dimensões válidas.');
+      const fit = 2.25 / size.y;
+      model.scale.setScalar(fit);
+      model.position.set(-((bounds.min.x + bounds.max.x) * 0.5) * fit, -bounds.min.y * fit, -((bounds.min.z + bounds.max.z) * 0.5) * fit);
+      const holder = new THREE.Group(); holder.name = 'ArcherGLB'; holder.add(model); root.add(holder);
+      // Prende o arco ao osso da mão esquerda do GLB. Object3D.attach preserva
+      // o encaixe visual atual e a hierarquia faz o arco acompanhar cada pose do rig.
+      let bowHand = model.getObjectByName('hand.L') || model.getObjectByName('Hand_L') || model.getObjectByName('Hand.L');
+      const R = root.userData.R, bow = R && R.weaponMesh;
+      if (bowHand && bow) {
+        root.updateMatrixWorld(true);
+        bowHand.attach(bow);
+        R.keeps = (R.keeps || []).filter(item => item.o !== bow);
+      } else console.warn('Arqueiro: mão do arco ou arco equipado não encontrado no GLB.');
+      const mixer = new THREE.AnimationMixer(model), clips = gltf.animations || [];
+      const findClip = re => clips.find(clip => re.test(clip.name));
+      const found = { idle: findClip(/idle/i), walk: findClip(/walk/i), run: findClip(/run/i), attack: findClip(/attack.*(soco|chute)?1?$|attack/i), hurt: findClip(/hit/i), death: findClip(/death/i), jump: findClip(/jump/i) };
+      const actions = {};
+      Object.keys(found).forEach(key => {
+        const clip = found[key]; if (!clip) return;
+        const action = mixer.clipAction(clip);
+        if (['attack', 'hurt', 'death', 'jump'].includes(key)) { action.setLoop(THREE.LoopOnce, 1); action.clampWhenFinished = true; }
+        else action.setLoop(THREE.LoopRepeat, Infinity);
+        actions[key] = action;
+      });
+      const rig = { holder, model, mixer, actions, action: null, animKey: '' };
+      root.userData.archerRig = rig;
+      if (actions.idle) { actions.idle.play(); rig.action = actions.idle; rig.animKey = 'idle'; }
+    } catch (err) {
+      if (root.userData.archerToken === token) baseMeshes.forEach(mesh => { mesh.visible = true; });
+      console.warn('Arqueiro: erro ao preparar o GLB.', err);
+    }
+  }).catch(err => {
+    if (root.userData.archerToken !== token) return;
+    baseMeshes.forEach(mesh => { mesh.visible = true; });
+    console.warn('Arqueiro: não foi possível carregar o novo modelo GLB.', err);
+  });
+}
+function animateArcherModel(root, moving, attack, dt) {
+  const rig = root.userData.archerRig; if (!rig) return;
+  const key = attack ? 'attack' : moving ? (rig.actions.run ? 'run' : 'walk') : 'idle';
+  const action = rig.actions[key] || rig.actions.idle || rig.actions.walk || rig.actions.run;
+  if (action && action !== rig.action) {
+    if (rig.action) rig.action.fadeOut(0.12);
+    action.reset().fadeIn(0.12).play(); rig.action = action; rig.animKey = key;
+  }
+  if (attack && action && key === 'attack') action.time = Math.max(0, Math.min(action.getClip().duration, attack.t / Math.max(0.01, attack.dur) * action.getClip().duration));
+  rig.mixer.update(Math.max(0, dt || 0));
+}
+function animateMageModel(root, moving, attack, dt) {
+  const rig = root.userData.mageRig; if (!rig) return;
+  const key = attack ? 'attack' : moving ? (rig.actions.run ? 'run' : 'walk') : 'idle';
+  const action = rig.actions[key] || rig.actions.idle || rig.actions.walk || rig.actions.run;
+  if (action && action !== rig.action) {
+    if (rig.action) rig.action.fadeOut(0.12);
+    action.reset().fadeIn(0.12).play(); rig.action = action; rig.animKey = key;
+  }
+  if (attack && action && key === 'attack') action.time = Math.max(0, Math.min(action.getClip().duration, attack.t / Math.max(0.01, attack.dur) * action.getClip().duration));
+  rig.mixer.update(Math.max(0, dt || 0));
+}
 /* ---------- espada e escudo do guerreiro: encaixe calculado a cada quadro ----------
    Os itens ficam no root e seguem a posição da mão; a direção mistura o giro da mão com uma pose firme. */
 const WARRIOR_GEAR = { swordScale: 0.72, shieldScale: 0.8, palm: 0.11, grip: 0.02 };
@@ -7662,6 +7784,8 @@ function animateHero(root, T, dt, st) {
   const ph = HU.gaitPh;
   const sw = mv ? Math.sin(ph) : 0;
   if (cls === 'DK') { const a0 = st.atk; root.userData.warriorAtk = (a0 && a0.kind === 'basic' && a0.t < a0.dur) ? { k: a0.t / a0.dur, n: a0.n || 1 } : null; animateWarriorModel(root, T, mv, sw, ph, dt); }
+  else if (cls === 'DW') animateMageModel(root, mv, st.atk && st.atk.t < st.atk.dur ? st.atk : null, dt);
+  else if (cls === 'ELF') animateArcherModel(root, mv, st.atk && st.atk.t < st.atk.dur ? st.atk : null, dt);
   const lerpv = (o, k, v, f) => { o[k] += (v - o[k]) * Math.min(1, f * dt); };
   // pernas
   lerpv(R.legL.rotation, 'x', sw * 0.85 * (mv ? 1 : 0), 14); lerpv(R.legR.rotation, 'x', -sw * 0.85 * (mv ? 1 : 0), 14);
@@ -10905,6 +11029,8 @@ function rebuildHero() {
   equipHero(heroObj, p.classKey, { helmLevel: p.helmLevel || 0, bootsLevel: p.bootsLevel || 0, helmTier: p.helmTier || 0, bootsTier: p.bootsTier || 0, weaponTier: p.weaponTier, weaponLevel: p.weaponLevel, accessoryLevel: p.accessoryLevel || 0, armorTier: p.armorTier, armorLevel: p.armorLevel, hasWing: p.hasWing, wingTier: Math.max(0, (p.wingTier || 1) - 1), wingLevel: p.wingLevel });
   heroObj.position.set(p.x, 0, p.z); scene.add(heroObj);
   attachWarriorModel(heroObj);
+  attachMageModel(heroObj);
+  attachArcherModel(heroObj);
 }
 /* ---------- NPCs: cidade viva + Guarda Ajudante ---------- */
 const NPC_SKINS = [0xf1c9a5, 0xe0ac84, 0xc68863, 0x9a6a48, 0x7a4e34];
@@ -11306,6 +11432,8 @@ function showMenuHero() {
   equipHero(menuHero, cls, h ? { helmLevel: h.helmLevel || 0, bootsLevel: h.bootsLevel || 0, helmTier: h.helmTier || 0, bootsTier: h.bootsTier || 0, weaponTier: h.weaponTier || 0, weaponLevel: h.weaponLevel || 0, armorTier: h.armorTier || 0, armorLevel: h.armorLevel || 0, hasWing: !!h.hasWing, wingTier: Math.max(0, (h.wingTier || 1) - 1), wingLevel: h.wingLevel || 0 } : { weaponTier: 1, weaponLevel: 5, armorTier: 0, armorLevel: 0, hasWing: false });
   scene.add(menuHero);
   attachWarriorModel(menuHero);
+  attachMageModel(menuHero);
+  attachArcherModel(menuHero);
 }
 function renderRoster() {
   const r = loadRoster(), box = $('#roster'); box.hidden = !r.heroes.length; box.innerHTML = '';
